@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surat Jalan Hypospot</title>
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="login">
+ <form class="box" id="loginForm">
+  <img src="assets/img/logo.png" alt="Hypospot">
+  <h1>Surat Jalan <b>Hypospot</b></h1>
+  <p>Masuk dengan nama &amp; PIN dari tab USERS di spreadsheet</p>
+  <label for="lgUser">Nama</label><input id="lgUser" autocomplete="username" required>
+  <label for="lgPin">PIN</label><input id="lgPin" type="password" inputmode="numeric" autocomplete="current-password" required>
+  <button class="btn gold" type="submit" style="width:100%;margin-top:18px" id="lgBtn">Masuk</button>
+  <div class="fb" id="fbLogin"></div>
+ </form>
+</section>
+
+<div id="app" hidden>
+<header class="top">
+ <div class="wrap">
+  <div class="brand">
+   <img class="logo" src="assets/img/logo.png" alt="Hypospot">
+   <div><h1>Surat Jalan <b>Hypospot</b></h1><p>Serah terima paket berbasis resi · kurir Hypospot ⇄ kurir ekspedisi</p></div>
+   <div class="sp"></div>
+   <span class="pill" id="conn">Menghubungkan…</span>
+   <span class="user"><span>Masuk sebagai <b id="uName"></b></span><button id="logout" type="button">Keluar</button></span>
+  </div>
+  <div class="stats" id="stats"></div>
+  <nav class="tabs" id="tabs">
+   <a href="#scan">1 · Scan Gudang</a>
+   <a href="#surat-jalan">2 · Buat Surat Jalan</a>
+   <a href="#serah-terima">3 · Serah Terima &amp; TTD</a>
+   <a href="#lacak">Lacak &amp; Riwayat</a>
+   <a href="#pengaturan">Pengaturan</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <!-- SCAN -->
+ <section class="view" id="v-scan">
+  <div class="g2">
+   <div>
+    <div class="card">
+     <h2>Scan resi keluar gudang</h2>
+     <p class="sub">Pilih ekspedisi, lalu scan barcode resi (scanner USB otomatis menekan Enter). Resi yang tidak cocok dengan ekspedisi akan ditahan.</p>
+     <label>Ekspedisi aktif</label>
+     <div class="chips" id="ekspChips"></div>
+     <label for="mpSel">Marketplace</label><select id="mpSel"></select>
+     <label for="scanIn">Nomor resi</label>
+     <input id="scanIn" class="scan" placeholder="Scan / ketik resi lalu Enter" autocomplete="off" autocapitalize="characters" spellcheck="false">
+     <div class="fb" id="fbScan"></div>
+     <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Tempel banyak resi sekaligus</summary>
+      <textarea id="bulkIn" placeholder="Satu resi per baris"></textarea>
+      <button class="btn" id="bulkBtn" style="margin-top:8px">Masukkan semua</button>
+     </details>
+    </div>
+   </div>
+   <div>
+    <div class="card">
+     <h2>Antrian siap kirim</h2>
+     <p class="sub">Paket yang sudah discan tapi belum masuk surat jalan. Merah = selisih dari surat jalan sebelumnya.</p>
+     <div id="queue"></div>
+    </div>
+    <div class="card">
+     <div class="row"><h2 style="flex:2">Scan hari ini</h2><span class="note" id="todayCount" style="flex:none"></span></div>
+     <div class="scroll"><table class="stack"><thead><tr><th>Jam</th><th>Resi</th><th>Ekspedisi</th><th>Marketplace</th><th>Oleh</th><th>Status</th><th></th></tr></thead><tbody id="todayList"></tbody></table></div>
+     <div id="todayEmpty"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- SURAT JALAN -->
+ <section class="view" id="v-surat-jalan">
+  <div class="g2">
+   <div class="card">
+    <h2>Buat surat jalan</h2>
+    <p class="sub">Satu surat jalan untuk satu ekspedisi &amp; satu kurir. Nomor dibuat otomatis oleh server.</p>
+    <label for="sjEksp">Ekspedisi</label><select id="sjEksp"></select>
+    <label for="sjKi">Kurir Hypospot (internal)</label><input id="sjKi" list="dlKi" placeholder="Nama kurir internal" autocomplete="off">
+    <datalist id="dlKi"></datalist>
+    <label for="sjKe">Kurir ekspedisi (eksternal)</label><input id="sjKe" list="dlKe" placeholder="Bisa diisi saat serah terima" autocomplete="off">
+    <datalist id="dlKe"></datalist>
+    <div class="row">
+     <div><label for="sjHp">No. HP kurir ekspedisi</label><input id="sjHp" inputmode="tel" autocomplete="off"></div>
+     <div><label for="sjPlat">Plat kendaraan</label><input id="sjPlat" autocomplete="off"></div>
+    </div>
+    <label for="sjTuj">Tujuan serah terima</label>
+    <input id="sjTuj" list="dlTuj" placeholder="mis. Pickup di gudang / Drop point J&T Grogol" autocomplete="off">
+    <datalist id="dlTuj"><option value="Pickup di gudang Hypospot"></option></datalist>
+    <button class="btn pri" id="sjCreate" style="width:100%;margin-top:18px">Buat surat jalan</button>
+    <div class="fb" id="fbSj"></div>
+   </div>
+   <div>
+    <div class="card">
+     <div class="row"><h2 style="flex:2">Resi yang dimasukkan</h2><button class="btn sm" id="sjAll" style="flex:none">Kosongkan</button></div>
+     <p class="sub" id="sjPickInfo"></p>
+     <div id="sjPick"></div>
+    </div>
+    <div class="card">
+     <h2>Surat jalan menunggu serah terima</h2>
+     <div id="openList"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- SERAH TERIMA -->
+ <section class="view" id="v-serah-terima">
+  <div class="card">
+   <div class="row">
+    <div style="flex:2 1 260px"><label for="stSel" style="margin-top:0">Surat jalan</label><select id="stSel"></select></div>
+    <div style="flex:1 1 220px"><label for="stFind" style="margin-top:0">atau scan barcode surat jalan</label><input id="stFind" placeholder="SJ/HPS/…" autocomplete="off"></div>
+   </div>
+  </div>
+  <div id="stEmpty" class="card"><div class="empty">Belum ada surat jalan yang dipilih. Buat dulu di tab “Buat Surat Jalan”, atau pilih dari daftar di atas.</div></div>
+  <div id="stPanel" hidden>
+   <div class="card">
+    <div class="row"><h2 id="stTitle" style="flex:3"></h2><span id="stTag" style="flex:none"></span></div>
+    <div class="info" id="stInfo"></div>
+    <div class="row" style="margin-top:8px"><b id="stCount" style="flex:none;font-size:18px"></b><div class="prog" style="flex:1 1 200px"><i id="stBar" style="width:0"></i></div></div>
+    <label for="stScan">Scan ulang setiap paket saat diserahkan ke kurir ekspedisi</label>
+    <input id="stScan" class="scan" placeholder="Scan resi di depan kurir ekspedisi" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="fb" id="fbSt"></div>
+    <div class="cols3">
+     <div class="col ok"><h4>Cocok <span id="cOk">0</span></h4><ul id="lOk"></ul></div>
+     <div class="col pend"><h4>Belum discan <span id="cPend">0</span></h4><ul id="lPend"></ul></div>
+     <div class="col bad"><h4>Tidak ada di SJ <span id="cBad">0</span></h4><ul id="lBad"></ul></div>
+    </div>
+   </div>
+   <div class="card">
+    <h2>Data kurir &amp; tanda tangan</h2>
+    <p class="sub">Kedua kurir tanda tangan di layar (HP/tablet). Tanda tangan tersimpan di spreadsheet dan ikut tercetak.</p>
+    <div class="row">
+     <div><label for="stKi">Kurir Hypospot</label><input id="stKi" list="dlKi" autocomplete="off"></div>
+     <div><label for="stKe">Kurir ekspedisi</label><input id="stKe" list="dlKe" autocomplete="off"></div>
+     <div><label for="stHp">No. HP kurir ekspedisi</label><input id="stHp" inputmode="tel" autocomplete="off"></div>
+     <div><label for="stPlat">Plat kendaraan</label><input id="stPlat" autocomplete="off"></div>
+    </div>
+    <label for="stNote">Catatan (wajib jika ada selisih)</label>
+    <textarea id="stNote" placeholder="mis. 1 paket label rusak, ditahan di gudang"></textarea>
+    <div class="sigs" style="margin-top:16px">
+     <div class="sig"><div class="hd"><span>TTD Kurir Hypospot</span><button class="x" data-clear="ki" type="button">Hapus</button></div><canvas id="padKi"></canvas></div>
+     <div class="sig"><div class="hd"><span>TTD Kurir Ekspedisi</span><button class="x" data-clear="ke" type="button">Hapus</button></div><canvas id="padKe"></canvas></div>
+    </div>
+    <div class="row" style="margin-top:18px">
+     <button class="btn bad" id="stCancel" style="flex:0 1 auto">Batalkan surat jalan</button>
+     <button class="btn" id="stPrint" style="flex:0 1 auto">Cetak draf (TTD basah)</button>
+     <button class="btn gold" id="stFinish" style="flex:2 1 240px">Selesai, simpan &amp; cetak</button>
+    </div>
+    <div class="fb" id="fbFin"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- LACAK -->
+ <section class="view" id="v-lacak">
+  <div class="card">
+   <h2>Lacak resi</h2>
+   <p class="sub">Ketik minimal 4 karakter: kapan discan, masuk surat jalan apa, diserahkan ke siapa. Data diambil langsung dari spreadsheet.</p>
+   <input id="trkIn" class="scan" placeholder="Cari / scan nomor resi" autocomplete="off" spellcheck="false">
+   <div id="trkRes"></div>
+  </div>
+  <div class="card">
+   <div class="row" style="align-items:end">
+    <div style="flex:2 1 200px"><h2>Riwayat surat jalan</h2></div>
+    <div><label for="hEksp">Ekspedisi</label><select id="hEksp"></select></div>
+    <div><label for="hStat">Status</label><select id="hStat"><option value="">Semua</option><option>Menunggu serah terima</option><option>Selesai</option><option>Selesai (ada selisih)</option><option>Batal</option></select></div>
+    <div><label for="hFrom">Dari</label><input id="hFrom" type="date"></div>
+    <div><label for="hTo">Sampai</label><input id="hTo" type="date"></div>
+   </div>
+   <div class="row" style="margin-top:12px">
+    <button class="btn sm pri" id="hLoad" style="flex:none">Tampilkan</button>
+    <button class="btn sm" id="hCsv" style="flex:none">Unduh CSV</button>
+    <span class="note" id="hInfo"></span>
+   </div>
+   <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Tanggal</th><th>No. surat jalan</th><th>Ekspedisi</th><th>Kurir Hypospot</th><th>Kurir ekspedisi</th><th class="n">Paket</th><th class="n">Selisih</th><th>Status</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div>
+   <div id="hEmpty"></div>
+  </div>
+ </section>
+
+ <!-- PENGATURAN -->
+ <section class="view" id="v-pengaturan">
+  <div class="card" style="margin-bottom:20px;border-top:4px solid var(--gold)">
+   <h2>Koneksi spreadsheet</h2>
+   <p class="sub">Website ini (GitHub Pages) membaca dan menulis data lewat API Google Apps Script. Semua input tersimpan di spreadsheet: RESI, SURAT_JALAN, SJ_DETAIL, LOG, KURIR, DASHBOARD.</p>
+   <p class="note" id="apiInfo"></p>
+   <div class="row" style="margin-top:10px"><button class="btn sm" id="apiTest" style="flex:none">Tes koneksi</button><button class="btn sm" id="apiRetry" style="flex:none">Kirim ulang data tertunda</button></div>
+   <div class="fb" id="fbApi"></div>
+  </div>
+  <div class="g2">
+   <div class="card">
+    <h2>Kop surat jalan</h2>
+    <label for="cBrand">Nama brand</label><input id="cBrand">
+    <label for="cPt">Nama perusahaan</label><input id="cPt">
+    <label for="cAlamat">Alamat</label><input id="cAlamat">
+    <label for="cTelp">Telepon / WhatsApp</label><input id="cTelp">
+    <label for="cKurir">Daftar kurir Hypospot (satu nama per baris)</label><textarea id="cKurir"></textarea>
+   </div>
+   <div class="card">
+    <h2>Cetak &amp; aturan</h2>
+    <label class="switch"><input type="checkbox" id="cAuto"> Cetak otomatis setelah kedua kurir tanda tangan</label>
+    <label class="switch"><input type="checkbox" id="cStrict"> Wajib catatan jika ada paket belum cocok</label>
+    <label for="cKertas">Ukuran kertas</label>
+    <select id="cKertas"><option value="A4">A4 (printer biasa)</option><option value="80">Thermal 80 mm</option></select>
+    <label for="cRangkap">Jumlah rangkap</label>
+    <select id="cRangkap"><option value="1">1 lembar</option><option value="2">2 rangkap (Arsip Hypospot + Ekspedisi)</option></select>
+    <button class="btn pri" id="cSave" style="width:100%;margin-top:18px">Simpan pengaturan</button>
+    <p class="note" id="cNote" style="margin-top:10px"></p>
+    <p class="note">Tips PC gudang: tambahkan <b>--kiosk-printing</b> pada shortcut Chrome agar surat jalan langsung tercetak tanpa dialog.</p>
+   </div>
+  </div>
+ </section>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
