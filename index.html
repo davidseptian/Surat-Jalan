@@ -131,6 +131,7 @@ td.n,th.n{text-align:right}
    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2 42 13v20L23 44 4 33V13z" fill="#0b0b0a" stroke="#c9a23a" stroke-width="2.5"/><path d="M15 13v20M31 13v20M15 23h16" stroke="#c9a23a" stroke-width="4" stroke-linecap="round"/></svg>
    <div><h1>Surat Jalan <b>Hypospot</b></h1><p>Serah terima paket berbasis resi · kurir Hypospot ⇄ kurir ekspedisi</p></div>
    <div class="sp"></div>
+   <span class="pill" id="gsPill" hidden></span>
    <span class="pill" id="sync">Menghubungkan…</span>
   </div>
   <div class="stats" id="stats"></div>
@@ -311,6 +312,17 @@ td.n,th.n{text-align:right}
     <label for="cRangkap">Jumlah rangkap</label>
     <select id="cRangkap"><option value="1">1 lembar</option><option value="2">2 rangkap (Arsip Hypospot + Ekspedisi)</option></select>
     <button class="btn pri" id="cSave" style="width:100%;margin-top:18px">Simpan pengaturan</button>
+    <h3 style="margin-top:26px">Sambungan Google Sheets (log resi)</h3>
+    <p class="note" id="gsNote">Setiap scan, pencocokan, serah terima, selisih dan pembatalan dikirim ke spreadsheet lewat Google Apps Script. Hanya berjalan di versi file lokal (PC gudang).</p>
+    <label for="gsUrl">URL Web App Apps Script (berakhiran /exec)</label><input id="gsUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+    <label for="gsTok">Token (sama dengan TOKEN di script)</label><input id="gsTok" type="password" autocomplete="off">
+    <div class="row" style="margin-top:12px">
+     <button class="btn" id="gsSave" style="flex:none">Simpan sambungan</button>
+     <button class="btn" id="gsTest" style="flex:none">Tes koneksi</button>
+     <button class="btn" id="gsResync" style="flex:none">Sinkron ulang semua data</button>
+    </div>
+    <div class="fb" id="fbGs"></div>
+    <p class="note" id="gsInfo"></p>
     <p class="note" style="margin-top:14px">Di halaman ini (dibuka dari Claude), cetak dilakukan lewat file surat jalan yang terunduh dan langsung membuka dialog print. Di PC gudang yang membuka versi file lokal, printer langsung terpanggil; tambahkan <b>--kiosk-printing</b> pada shortcut Chrome agar cetak tanpa dialog.</p>
    </div>
   </div>
@@ -428,7 +440,7 @@ $('#mpSel').addEventListener('change',e=>{act.mp=e.target.value;ls.set('hps-mp',
 $('#ekspChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;act.e=b.dataset.k;ls.set('hps-eksp',act.e);renderChips();$('#scanIn').focus()});
 function renderChips(){const q=queueOf();$('#ekspChips').innerHTML=EKSP.map(([k,n])=>{const c=q.filter(x=>x.e===k).length;return `<button class="chip ${k===act.e?'on':''}" data-k="${k}">${esc(n)}${c?`<small>${c}</small>`:''}</button>`}).join('')}
 function ownDocId(){let i=0;const base=`${dayKey()}_${TAB}`;while((ST.scans.get(base+(i?'_'+i:''))?.items?.length||0)>=1500)i++;return base+(i?'_'+i:'')}
-function addItem(r,e,mp){const id=ownDocId();const d=ST.scans.get(id)||{day:dayKey(),dev:TAB,items:[]};d.items=arr(d.items).concat({r,e,m:mp||'',t:Date.now(),by:op()});ST.scans.set(id,d);put('scans',id);build()}
+function addItem(r,e,mp){const id=ownDocId();const d=ST.scans.get(id)||{day:dayKey(),dev:TAB,items:[]};d.items=arr(d.items).concat({r,e,m:mp||'',t:Date.now(),by:op()});ST.scans.set(id,d);put('scans',id);build();ev('SCAN_GUDANG',r,{eksp:en(e),mp:mp||'',st:'Siap kirim',sj:'',scanTs:Date.now()})}
 function doScan(raw,force){const el=$('#fbScan');const r=clean(raw);if(!r)return;
  if(ro)return fb(el,'bad','Akun ini hanya bisa melihat data.');
  if(!okResi(r)){beep(0);return fb(el,'bad',`Format resi tidak dikenali: <span class="big">${esc(r)}</span>`)}
@@ -446,7 +458,7 @@ $('#bulkBtn').addEventListener('click',()=>{const rs=[...new Set($('#bulkIn').va
  $('#bulkIn').value='';fb($('#fbScan'),n?'ok':'warn',`${n} resi masuk antrian.${skip.length?` ${skip.length} dilewati (duplikat/format salah): ${esc(skip.slice(0,8).join(', '))}${skip.length>8?'…':''}`:''}`);renderAll()});
 function delItem(r){const it=IDX.items.get(r);if(!it)return;const st=status(r);if(st==='sj'||st==='done')return toast('Resi sudah di surat jalan, tidak bisa dihapus.');
  modal('Hapus resi dari antrian?',`<p><b class="resi">${esc(r)}</b> akan dihapus (mis. salah scan atau pesanan batal).</p>`,[{l:'Batal'},{l:'Hapus',k:'bad',f:()=>{
-  for(const [id,d] of ST.scans){const before=arr(d.items).length;const items=arr(d.items).filter(x=>x.r!==r);if(items.length!==before){if(items.length){d.items=items}else ST.scans.delete(id);put('scans',id)}}build();renderAll();toast('Resi dihapus')}}])}
+  for(const [id,d] of ST.scans){const before=arr(d.items).length;const items=arr(d.items).filter(x=>x.r!==r);if(items.length!==before){if(items.length){d.items=items}else ST.scans.delete(id);put('scans',id)}}ev('DIHAPUS',r,{eksp:en(it.e),mp:it.m||'',st:'Dihapus',sj:''});build();renderAll();toast('Resi dihapus')}}])}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)delItem(b.dataset.del)});
 
 /* ---------- SURAT JALAN ---------- */
@@ -467,7 +479,7 @@ $('#sjCreate').addEventListener('click',()=>{const el=$('#fbSj');if(ro)return fb
  const dk=dayKey(),ymd=dk.slice(2).replace(/-/g,'');const nn=[...ST.sj.values()].filter(s=>s.day===dk).length+1;
  const id=`SJ-${ymd}-${p2(nn)}-${rid(3)}`;
  const sj={id,no:`SJ/HPS/${ymd}/${p2(nn)}`,day:dk,createdAt:Date.now(),eksp:e,kurirInt:ki,kurirExt:$('#sjKe').value.trim(),hpExt:$('#sjHp').value.trim(),plat:$('#sjPlat').value.trim(),tujuan:$('#sjTuj').value.trim(),list,scanned:[],extra:[],status:'open',by:op(),note:''};
- ST.sj.set(id,sj);put('sj',id);build();unpicked.clear();
+ ST.sj.set(id,sj);put('sj',id);build();unpicked.clear();list.forEach(r=>evSJ(sj,'MASUK_SJ',r,'Di surat jalan'));sjEv(sj);
  for(const k of ['#sjKe','#sjHp','#sjPlat'])$(k).value='';el.className='fb';
  cur=id;toast(`${sj.no} dibuat · ${list.length} paket`);location.hash='serah-terima';renderAll()});
 function renderOpen(){const o=[...ST.sj.values()].filter(s=>s.status==='open').sort((a,b)=>b.createdAt-a.createdAt);
@@ -501,7 +513,7 @@ $('#stKe').addEventListener('change',()=>{autofillKe($('#stKe'),$('#stHp'),$('#s
 function stScan(raw){const s=SJ(),el=$('#fbSt');if(!s||s.status!=='open')return;const r=clean(raw);if(!r)return;
  const sc=arr(s.scanned);
  if(arr(s.list).includes(r)){if(sc.some(x=>x.r===r)){beep(0);return fb(el,'warn',`<span class="big">${esc(r)}</span>Sudah dicocokkan sebelumnya.`)}
-  s.scanned=sc.concat({r,t:Date.now(),manual:false});put('sj',s.id);build();beep(1);fb(el,'ok',`<span class="big">✓ ${esc(r)}</span>Cocok · ${arr(s.scanned).length}/${s.list.length}`);renderST();return}
+  s.scanned=sc.concat({r,t:Date.now(),manual:false});put('sj',s.id);build();evSJ(s,'COCOK',r,'Dicocokkan');beep(1);fb(el,'ok',`<span class="big">✓ ${esc(r)}</span>Cocok · ${arr(s.scanned).length}/${s.list.length}`);renderST();return}
  const ss=[...ST.sj.values()].find(x=>clean(x.no)===r);if(ss){cur=ss.id;renderST();return}
  beep(0);if(!arr(s.extra).some(x=>x.r===r)){s.extra=arr(s.extra).concat({r,t:Date.now()});put('sj',s.id)}
  const it=IDX.items.get(r),st=status(r),acts=[];let msg=`<span class="big">✕ ${esc(r)}</span>`;
@@ -509,14 +521,14 @@ function stScan(raw){const s=SJ(),el=$('#fbSt');if(!s||s.status!=='open')return;
  else if(it&&(st==='siap'||st==='selisih')){msg+='Ada di antrian tapi belum masuk surat jalan ini.';acts.push({l:'Tambahkan ke surat jalan ini',k:'gold',f:()=>addToSJ(r)})}
  else if(it){msg+=`Sudah tercatat di ${esc(IDX.sjOf.get(r)?.sj?.no||'surat jalan lain')} (${esc(LBL[st])}). Kemungkinan paket dobel — periksa fisiknya.`}
  else{msg+='Belum pernah discan di gudang.';acts.push({l:'Daftarkan & tambahkan',k:'gold',f:()=>{addItem(r,s.eksp,'');addToSJ(r)}})}
- fb(el,'bad',msg,acts);renderST()}
+ evSJ(s,'TIDAK_ADA_DI_SJ',r,undefined,{eksp:it?en(it.e):'',note:msg.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});fb(el,'bad',msg,acts);renderST()}
 function addToSJ(r){const s=SJ();if(!s)return;if(!s.list.includes(r))s.list=s.list.concat(r);s.extra=arr(s.extra).filter(x=>x.r!==r);
- if(!arr(s.scanned).some(x=>x.r===r))s.scanned=arr(s.scanned).concat({r,t:Date.now(),manual:false});put('sj',s.id);build();beep(1);fb($('#fbSt'),'ok',`<span class="big">✓ ${esc(r)}</span>Ditambahkan & cocok.`);renderAll();$('#stScan').focus()}
+ if(!arr(s.scanned).some(x=>x.r===r))s.scanned=arr(s.scanned).concat({r,t:Date.now(),manual:false});put('sj',s.id);build();evSJ(s,'COCOK',r,'Dicocokkan',{note:'ditambahkan saat serah terima'});sjEv(s);beep(1);fb($('#fbSt'),'ok',`<span class="big">✓ ${esc(r)}</span>Ditambahkan & cocok.`);renderAll();$('#stScan').focus()}
 $('#stScan').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value;e.target.value='';stScan(v)}});
 document.addEventListener('click',e=>{const s=SJ();if(!s||s.status!=='open')return;let b;
- if(b=e.target.closest('[data-man]')){s.scanned=arr(s.scanned).concat({r:b.dataset.man,t:Date.now(),manual:true});put('sj',s.id);build();renderAll()}
- else if(b=e.target.closest('[data-unok]')){s.scanned=arr(s.scanned).filter(x=>x.r!==b.dataset.unok);put('sj',s.id);build();renderAll()}
- else if(b=e.target.closest('[data-rm]')){const r=b.dataset.rm;s.list=s.list.filter(x=>x!==r);s.scanned=arr(s.scanned).filter(x=>x.r!==r);put('sj',s.id);build();renderAll();toast(`${r} dikeluarkan dari surat jalan & kembali ke antrian`)}
+ if(b=e.target.closest('[data-man]')){s.scanned=arr(s.scanned).concat({r:b.dataset.man,t:Date.now(),manual:true});put('sj',s.id);build();evSJ(s,'COCOK',b.dataset.man,'Dicocokkan',{note:'cek manual'});renderAll()}
+ else if(b=e.target.closest('[data-unok]')){s.scanned=arr(s.scanned).filter(x=>x.r!==b.dataset.unok);put('sj',s.id);build();evSJ(s,'BATAL_COCOK',b.dataset.unok,'Di surat jalan');renderAll()}
+ else if(b=e.target.closest('[data-rm]')){const r=b.dataset.rm;s.list=s.list.filter(x=>x!==r);s.scanned=arr(s.scanned).filter(x=>x.r!==r);put('sj',s.id);build();evSJ(s,'KELUAR_SJ',r,'Siap kirim',{sj:'',note:'dari '+s.no});sjEv(s);renderAll();toast(`${r} dikeluarkan dari surat jalan & kembali ke antrian`)}
  else if(b=e.target.closest('[data-unx]')){s.extra=arr(s.extra).filter(x=>x.r!==b.dataset.unx);put('sj',s.id);renderST()}});
 function renderST(){const open=[...ST.sj.values()].filter(s=>s.status==='open').sort((a,b)=>b.createdAt-a.createdAt);
  const s=SJ();
@@ -541,10 +553,10 @@ $('#stFinish').addEventListener('click',()=>{const s=SJ(),el=$('#fbFin');if(!s||
  if(!s.kurirInt||!s.kurirExt)return fb(el,'bad','Isi nama kurir Hypospot dan kurir ekspedisi.');
  if(pads.ki.empty()||pads.ke.empty())return fb(el,'bad','Kedua kurir harus tanda tangan dulu.');
  if(miss.length&&ST.cfg.strict&&!(s.note||'').trim())return fb(el,'bad',`${miss.length} paket belum cocok. Isi catatan selisih sebelum menyelesaikan.`);
- const go=()=>{s.sigInt=pads.ki.png();s.sigExt=pads.ke.png();s.missing=miss;s.status='selesai';s.finishedAt=Date.now();put('sj',s.id);build();
+ const go=()=>{s.sigInt=pads.ki.png();s.sigExt=pads.ke.png();s.missing=miss;s.status='selesai';s.finishedAt=Date.now();put('sj',s.id);build();for(const r of arr(s.list))miss.includes(r)?evSJ(s,'SELISIH',r,'Selisih',{note:s.note}):evSJ(s,'DISERAHKAN',r,'Diserahkan');sjEv(s);
   pads.ki.clear();pads.ke.clear();el.className='fb';renderAll();toast(`${s.no} selesai${miss.length?` · ${miss.length} selisih kembali ke antrian`:''}`);if(ST.cfg.auto)printSJ(s)};
  if(miss.length)modal('Selesaikan dengan selisih?',`<p><b>${miss.length}</b> paket belum discan saat serah terima dan akan ditandai <b>SELISIH</b> lalu kembali ke antrian:</p><p class="resi">${esc(miss.slice(0,12).join(', '))}${miss.length>12?'…':''}</p>`,[{l:'Kembali'},{l:'Ya, selesaikan',k:'gold',f:go}]);else go()});
-$('#stCancel').addEventListener('click',()=>{const s=SJ();if(!s)return;modal('Batalkan surat jalan?',`<p>${esc(s.no)} dibatalkan dan ${arr(s.list).length} resi kembali ke antrian.</p>`,[{l:'Tidak'},{l:'Batalkan',k:'bad',f:()=>{s.status='batal';s.finishedAt=Date.now();put('sj',s.id);build();renderAll();toast('Surat jalan dibatalkan')}}])});
+$('#stCancel').addEventListener('click',()=>{const s=SJ();if(!s)return;modal('Batalkan surat jalan?',`<p>${esc(s.no)} dibatalkan dan ${arr(s.list).length} resi kembali ke antrian.</p>`,[{l:'Tidak'},{l:'Batalkan',k:'bad',f:()=>{s.status='batal';s.finishedAt=Date.now();put('sj',s.id);build();for(const r of arr(s.list))evSJ(s,'SJ_BATAL',r,'Siap kirim',{sj:'',note:'dari '+s.no});sjEv(s);renderAll();toast('Surat jalan dibatalkan')}}])});
 $('#stPrintDraft').addEventListener('click',()=>{const s=SJ();if(s)printSJ(s)});
 
 /* ---------- CETAK ---------- */
@@ -620,6 +632,40 @@ $('#hLoad').addEventListener('click',async()=>{const from=$('#hFrom').value;if(!
  try{const [a,b]=await Promise.all([db.collection('scans').where('day','>=',from).get(),db.collection('sj').where('day','>=',from).get()]);
   for(const d of a.docs)if(!pend.has('scans/'+d.id))ST.scans.set(d.id,clone(d.data()));for(const d of b.docs)if(!pend.has('sj/'+d.id))ST.sj.set(d.id,clone(d.data()));build();renderAll();toast('Data lama dimuat')}catch(e){toast('Gagal memuat data lama')}});
 
+/* ---------- GOOGLE SHEETS (Apps Script) ---------- */
+const GS={url:ls.get('hps-gs-url',''),token:ls.get('hps-gs-token',''),box:arr(ls.get('hps-gs-outbox',[])),sj:ls.get('hps-gs-sjbox',{})||{},last:ls.get('hps-gs-last',0),busy:false,t:0,err:''};
+const gsOn=()=>!!GS.url&&!framed();
+function gsSave(){if(GS.box.length>5000)GS.box=GS.box.slice(-5000);ls.set('hps-gs-outbox',GS.box);ls.set('hps-gs-sjbox',GS.sj);ls.set('hps-gs-last',GS.last)}
+function ev(type,resi,o){if(!gsOn())return;GS.box.push({id:Date.now().toString(36)+rid(6),ts:Date.now(),type,resi,dev:TAB,op:op(),...(o||{})});gsSave();gsKick()}
+function evSJ(s,type,r,st,o){ev(type,r,{eksp:en(s.eksp),mp:IDX.items.get(r)?.m||'',sj:s.no,ki:s.kurirInt,ke:s.kurirExt,hp:s.hpExt,plat:s.plat,st,...(o||{})})}
+function sjEv(s){if(!gsOn()||!s)return;const okS=new Set(arr(s.scanned).map(x=>x.r));const list=arr(s.list);const miss=s.status==='selesai'?arr(s.missing):[];
+ GS.sj[s.no]={no:s.no,eksp:en(s.eksp),ki:s.kurirInt,ke:s.kurirExt,hp:s.hpExt,plat:s.plat,tujuan:s.tujuan,total:list.length,ok:list.filter(r=>okS.has(r)).length,miss:miss.length,missList:miss.join(', '),status:s.status,note:s.note,by:s.by,created:s.createdAt,finished:s.finishedAt||''};gsSave();gsKick()}
+function gsKick(d=1500){clearTimeout(GS.t);GS.t=setTimeout(gsFlush,d);gsInfo()}
+async function gsFlush(){if(GS.busy||!gsOn())return;const events=GS.box.slice(0,200),sjs=Object.values(GS.sj);if(!events.length&&!sjs.length)return gsInfo();
+ GS.busy=true;gsInfo();
+ try{const r=await fetch(GS.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:GS.token,events,sj:sjs})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error==='token_salah'?'Token salah':j.error||'gagal');
+  const done=new Set(arr(j.done));GS.box=GS.box.filter(e=>!done.has(e.id));for(const x of sjs)if(GS.sj[x.no]===x)delete GS.sj[x.no];GS.last=Date.now();GS.err='';gsSave()}
+ catch(e){GS.err=String(e&&e.message||e)}
+ GS.busy=false;gsInfo();if(GS.err)gsKick(30000);else if(GS.box.length||Object.keys(GS.sj).length)gsKick(300)}
+function gsInfo(){const pill=$('#gsPill'),n=GS.box.length+Object.keys(GS.sj).length;
+ if(!gsOn()){pill.hidden=true;$('#gsInfo').textContent=framed()?'Sambungan nonaktif di halaman Claude. Buka versi file lokal untuk mengirim log ke Google Sheets.':'Belum tersambung.';return}
+ pill.hidden=false;pill.className='pill '+(GS.err?'warn':n?'':'ok');pill.textContent=GS.err?`Sheets: gagal (${n} tertunda)`:n?`Sheets: mengirim ${n}…`:'Sheets ✓';
+ $('#gsInfo').textContent=`${n} data menunggu dikirim${GS.last?' · terakhir terkirim '+fDT(GS.last):''}${GS.err?' · error: '+GS.err:''}`}
+$('#gsUrl').value=GS.url;$('#gsTok').value=GS.token;
+if(framed()){for(const id of ['#gsUrl','#gsTok','#gsSave','#gsTest','#gsResync'])$(id).disabled=true}
+$('#gsSave').addEventListener('click',()=>{const u=$('#gsUrl').value.trim();if(u&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(u))return fb($('#fbGs'),'bad','URL harus dari script.google.com');
+ GS.url=u;GS.token=$('#gsTok').value.trim();ls.set('hps-gs-url',GS.url);ls.set('hps-gs-token',GS.token);GS.err='';fb($('#fbGs'),'ok','Sambungan disimpan.');gsKick(200)});
+$('#gsTest').addEventListener('click',async()=>{const el=$('#fbGs');const u=$('#gsUrl').value.trim(),t=$('#gsTok').value.trim();if(!u)return fb(el,'bad','Isi URL dulu.');fb(el,'warn','Menghubungi…');
+ try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:t,ping:true})});const j=await r.json();
+  j.ok?fb(el,'ok','Tersambung ke spreadsheet ✓'):fb(el,'bad',j.error==='token_salah'?'Token tidak cocok dengan TOKEN di script.':'Gagal: '+esc(j.error))}
+ catch(e){fb(el,'bad','Tidak bisa terhubung. Cek URL, pastikan deploy “Who has access: Anyone”, dan PC tersambung internet.')}});
+const sheetSt=r=>{const v=IDX.sjOf.get(r);if(!v)return 'Siap kirim';if(v.st==='done')return 'Diserahkan';if(v.st==='selisih')return 'Selisih';return arr(v.sj.scanned).some(x=>x.r===r)?'Dicocokkan':'Di surat jalan'};
+$('#gsResync').addEventListener('click',()=>{if(!gsOn())return fb($('#fbGs'),'bad','Simpan sambungan dulu.');let n=0;
+ for(const it of IDX.items.values()){const v=IDX.sjOf.get(it.r);ev('SINKRON',it.r,{eksp:en(it.e),mp:it.m,st:sheetSt(it.r),sj:v?v.sj.no:'',ki:v?.sj.kurirInt||'',ke:v?.sj.kurirExt||'',scanTs:it.t});n++}
+ for(const s of ST.sj.values())sjEv(s);fb($('#fbGs'),'ok',`${n} resi dan ${ST.sj.size} surat jalan diantrikan untuk dikirim.`)});
+addEventListener('online',()=>gsKick(200));setInterval(()=>{if(GS.box.length||Object.keys(GS.sj).length)gsFlush()},60000);
+
 /* ---------- PENGATURAN ---------- */
 function fillCfg(){const c=ST.cfg;$('#cBrand').value=c.brand||'';$('#cPt').value=c.pt||'';$('#cAlamat').value=c.alamat||'';$('#cTelp').value=c.telp||'';$('#cKurir').value=arr(c.kurir).join('\n');
  $('#cAuto').checked=!!c.auto;$('#cStrict').checked=!!c.strict;$('#cKertas').value=c.kertas==='80'?'80':'A4';$('#cRangkap').value=String(c.rangkap||1);
@@ -644,7 +690,7 @@ function renderToday(){const t=dayKey();const l=[...IDX.items.values()].filter(i
 function renderSJForm(){const sel=$('#sjEksp');const v=sel.value||act.e;const q=queueOf();
  sel.innerHTML=EKSP.map(([k,n])=>{const c=q.filter(x=>x.e===k).length;return `<option value="${k}" ${k===v?'selected':''}>${esc(n)} (${c})</option>`}).join('');renderPick()}
 function renderAll(){build();renderStats();renderChips();renderQueue();renderToday();renderSJForm();renderOpen();renderST();renderHist();renderTrk()}
-fillCfg();fillKe();route();renderAll();
+fillCfg();fillKe();route();renderAll();gsInfo();gsKick(800);
 }
 </script>
 </body>
