@@ -3,38 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Surat Jalan Hypospot</title>
-<link rel="icon" type="image/png" href="assets/img/logo.png">
+<title>Hypotech · Surat Jalan</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ec,#0e0e0d);--card:light-dark(#ffffff,#181715);--ink:light-dark(#15140f,#f2eee4);
+--mute:light-dark(#6b665a,#a39d8f);--line:light-dark(#e3ded1,#2d2b26);--soft:light-dark(#faf8f3,#201f1c);
+--gold:#c9a23a;--goldt:light-dark(#8a6d16,#e3c066);--goldbg:light-dark(#f7eed4,#2b2414);
+--ok:light-dark(#1f7a4a,#5cc58c);--okbg:light-dark(#e5f3ea,#13281c);
+--bad:light-dark(#b42318,#ff8a7d);--badbg:light-dark(#fbe9e7,#2e1513);
+--warn:light-dark(#8a5a00,#ffc25c);--warnbg:light-dark(#fff3d6,#2e2410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:#0b0b0a;color:#f2eee4;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:14px;padding-top:18px;flex-wrap:wrap}
+.brand h1{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0;font-weight:800}
+.brand h1 b{color:var(--gold)}
+.brand p{margin:2px 0 0;color:#b9b2a2;font-size:14px}
+.brand .sp{flex:1}
+.logo{width:52px;height:52px;flex:none}
+.pill.link{cursor:pointer;text-decoration:none}
+.pill{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid #3a372f;color:#d9d2c2;white-space:nowrap}
+.pill.ok{border-color:#2f6b47;color:#8fe0b0}.pill.warn{border-color:#7a5b12;color:#f0c86a}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#2a2822;margin-top:18px;border-radius:12px;overflow:hidden}
+.stat{background:#141412;padding:12px 14px}
+.stat b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.1;color:#fff}
+.stat span{font-size:13px;color:#a8a191}
+.stat.g b{color:var(--gold)}.stat.r b{color:#ff8a7d}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
+.tabs a{flex:none;color:#cfc8b8;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-3px}
+.tabs a.on{color:var(--gold);border-color:var(--gold)}
+.tabs a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+main{padding-block:24px 48px}
+.view{display:none}.view.on{display:block}
+.g2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card+.card{margin-top:20px}
+h2{font-size:20px;margin:0 0 4px;line-height:1.2}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+textarea{min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.scan{font-size:22px;font-weight:700;min-height:62px;border:2px solid var(--gold);letter-spacing:.02em;background:var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 160px}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.pri{background:#0b0b0a;color:var(--gold);border-color:#0b0b0a}
+:root[data-theme=dark] .btn.pri{background:var(--gold);color:#0b0b0a;border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--gold);color:#0b0b0a;border-color:var(--gold)}}
+.btn.gold{background:var(--gold);color:#0b0b0a;border-color:var(--gold)}
+.btn.bad{color:var(--bad);border-color:var(--bad)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.chip.on{background:#0b0b0a;color:var(--gold);border-color:var(--gold)}
+.chip small{color:var(--mute);font-weight:500;margin-left:4px}
+.fb{margin-top:12px;border-radius:12px;padding:14px 16px;font-weight:600;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb.warn{background:var(--warnbg);color:var(--warn)}
+.fb .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.big{font-size:20px;display:block;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right}
+.resi{font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.t-siap{background:var(--goldbg);color:var(--goldt)}.t-sj{background:#0b0b0a;color:var(--gold)}
+.t-done{background:var(--okbg);color:var(--ok)}.t-selisih{background:var(--badbg);color:var(--bad)}.t-batal{background:var(--soft);color:var(--mute)}
+.q{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q b.c{font-size:26px;min-width:48px;text-align:right}
+.q .nm{flex:1}.q .nm small{display:block;color:var(--mute)}
+.empty{color:var(--mute);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.scroll{overflow-x:auto}
+.prog{height:14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.col{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+.col h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between}
+.col ul{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}
+.col li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.col.ok h4{color:var(--ok)}.col.pend h4{color:var(--warn)}.col.bad h4{color:var(--bad)}
+.x{border:0;background:none;color:var(--mute);cursor:pointer;font:inherit;font-size:13px;text-decoration:underline;min-height:32px}
+.sigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sig{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+.sig canvas{display:block;width:100%;height:170px;background:#fff;border-radius:8px;border:1px dashed #c8c2b2;touch-action:none;cursor:crosshair}
+.sig .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:8px}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.info div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.info span{display:block;font-size:12px;color:var(--mute)}.info b{font-size:15px;word-break:break-word}
+.tl{list-style:none;margin:10px 0 0;padding:0 0 0 18px;border-left:2px solid var(--gold)}
+.tl li{position:relative;padding:0 0 12px 8px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.res{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.note{font-size:13px;color:var(--mute)}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin:12px 0;min-height:44px}
+.switch input{width:22px;min-height:22px;height:22px;accent-color:#c9a23a}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.show{display:flex}
+.modal .box{background:var(--card);color:var(--ink);border-radius:16px;max-width:520px;width:100%;padding:22px;border-top:4px solid var(--gold);max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b0b0a;color:#f2eee4;border:1px solid var(--gold);padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;display:none;max-width:92vw}
+.toast.show{display:block}
+.chkl{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 12px;background:var(--soft)}
+.chkl label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.chkl input{width:20px;min-height:20px;height:20px;accent-color:#c9a23a}
+@media(max-width:900px){.g2{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(n+4){display:none}.cols3,.sigs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+.cfg{display:none;background:#141412;border:1px solid #2a2822;border-radius:12px;padding:14px;margin-top:12px}
+.cfg.on{display:block}.cfg input{background:#0e0e0d;color:#f2eee4;border-color:#3a372f}.cfg label{color:#d9d2c2}
+.cfg .note{color:#a8a191}
+.hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hdr-r select,.hdr-r input{min-height:36px;padding:4px 10px;font-size:14px;background:#141412;color:#f2eee4;border:1px solid #3a372f;border-radius:99px;width:auto}
+.hbtn{background:none;border:1px solid #3a372f;color:#e9e3d4;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.hbtn:hover{border-color:var(--gold);color:var(--gold)}
+.pdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:middle}
+[hidden]{display:none!important}
+
+</style>
+<script>
+/* Kunci rahasia: default hanya untuk sesi tab ini; tersimpan di perangkat bila "Ingat di perangkat ini" dicentang */
+const KEYN='hypotech_sj_key',INGAT='hypotech_sj_ingat';
+function lihatK(){try{const ingat=localStorage.getItem(INGAT)==='1',ls=localStorage.getItem(KEYN),ss=sessionStorage.getItem(KEYN);
+const cb=document.getElementById('ingat');if(cb)cb.checked=ingat;
+if(!ingat&&ls){sessionStorage.setItem(KEYN,ls);localStorage.removeItem(KEYN);return ls}
+return ss||(ingat?ls:null)||null}catch(e){return null}}
+function simpanK(k){try{const cb=document.getElementById('ingat'),ingat=!!(cb&&cb.checked);localStorage.setItem(INGAT,ingat?'1':'0');
+if(ingat){localStorage.setItem(KEYN,k);sessionStorage.removeItem(KEYN)}else{sessionStorage.setItem(KEYN,k);localStorage.removeItem(KEYN)}}catch(e){}}
+function hapusK(){try{localStorage.removeItem(KEYN);sessionStorage.removeItem(KEYN)}catch(e){}}
+</script>
 </head>
 <body>
-
-<!-- LOGIN -->
-<section class="login" id="login">
- <form class="box" id="loginForm">
-  <img src="assets/img/logo.png" alt="Hypospot">
-  <h1>Surat Jalan <b>Hypospot</b></h1>
-  <p>Masuk dengan nama &amp; PIN dari tab USERS di spreadsheet</p>
-  <label for="lgUser">Nama</label><input id="lgUser" autocomplete="username" required>
-  <label for="lgPin">PIN</label><input id="lgPin" type="password" inputmode="numeric" autocomplete="current-password" required>
-  <button class="btn gold" type="submit" style="width:100%;margin-top:18px" id="lgBtn">Masuk</button>
-  <div class="fb" id="fbLogin"></div>
- </form>
-</section>
-
-<div id="app" hidden>
 <header class="top">
  <div class="wrap">
   <div class="brand">
-   <img class="logo" src="assets/img/logo.png" alt="Hypospot">
+   <img class="logo" id="logoImg" alt="Hypospot" src="data:image/png;base64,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">
    <div><h1>Surat Jalan <b>Hypospot</b></h1><p>Serah terima paket berbasis resi · kurir Hypospot ⇄ kurir ekspedisi</p></div>
    <div class="sp"></div>
-   <span class="pill" id="conn">Menghubungkan…</span>
-   <span class="user"><span>Masuk sebagai <b id="uName"></b></span><button id="logout" type="button">Keluar</button></span>
+   <div class="hdr-r">
+    <span class="pill" id="badge">Belum terhubung</span>
+    <input id="pic" list="dlPic" placeholder="PIC (nama kamu)" autocomplete="off" style="width:150px">
+    <datalist id="dlPic"></datalist>
+    <button class="hbtn" id="cfgBtn" type="button">Sumber data</button>
+   </div>
+  </div>
+  <div class="cfg" id="cfg">
+   <div class="row">
+    <div style="flex:3 1 280px"><label for="apiUrl" style="margin-top:0">URL Web App Apps Script (…/exec)</label><input type="text" id="apiUrl" autocomplete="off" spellcheck="false"></div>
+    <div style="flex:2 1 200px"><label for="apiKey" style="margin-top:0">Kunci rahasia</label><input type="password" id="apiKey" autocomplete="off"></div>
+   </div>
+   <div class="row" style="margin-top:10px">
+    <label class="switch" style="margin:0;flex:none;color:#d9d2c2"><input type="checkbox" id="ingat"> Ingat di perangkat ini</label>
+    <button class="btn gold" id="loadBtn" type="button" style="flex:none">Muat</button>
+    <button class="btn" id="resetBtn" type="button" style="flex:none">Lupakan</button>
+    <span class="note" id="cfgInfo"></span>
+   </div>
   </div>
   <div class="stats" id="stats"></div>
   <nav class="tabs" id="tabs">
@@ -42,54 +174,52 @@
    <a href="#surat-jalan">2 · Buat Surat Jalan</a>
    <a href="#serah-terima">3 · Serah Terima &amp; TTD</a>
    <a href="#lacak">Lacak &amp; Riwayat</a>
-   <a href="#pengaturan">Pengaturan</a>
+   <a href="#cetak">Pengaturan Cetak</a>
   </nav>
  </div>
 </header>
 
 <main class="wrap">
- <!-- SCAN -->
+ <!-- 1 SCAN -->
  <section class="view" id="v-scan">
   <div class="g2">
-   <div>
-    <div class="card">
-     <h2>Scan resi keluar gudang</h2>
-     <p class="sub">Pilih ekspedisi, lalu scan barcode resi (scanner USB otomatis menekan Enter). Resi yang tidak cocok dengan ekspedisi akan ditahan.</p>
-     <label>Ekspedisi aktif</label>
-     <div class="chips" id="ekspChips"></div>
-     <label for="mpSel">Marketplace</label><select id="mpSel"></select>
-     <label for="scanIn">Nomor resi</label>
-     <input id="scanIn" class="scan" placeholder="Scan / ketik resi lalu Enter" autocomplete="off" autocapitalize="characters" spellcheck="false">
-     <div class="fb" id="fbScan"></div>
-     <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Tempel banyak resi sekaligus</summary>
-      <textarea id="bulkIn" placeholder="Satu resi per baris"></textarea>
-      <button class="btn" id="bulkBtn" style="margin-top:8px">Masukkan semua</button>
-     </details>
-    </div>
+   <div class="card">
+    <h2>Scan resi keluar gudang</h2>
+    <p class="sub">Pilih ekspedisi, lalu scan barcode resi (scanner USB otomatis menekan Enter). Resi yang tidak cocok dengan ekspedisi ditahan.</p>
+    <label>Ekspedisi aktif</label>
+    <div class="chips" id="ekspChips"></div>
+    <label for="mpSel">Marketplace</label><select id="mpSel"></select>
+    <label for="scanIn">Nomor resi</label>
+    <input id="scanIn" class="scan" placeholder="Scan / ketik resi lalu Enter" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="fb" id="fbScan"></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Tempel banyak resi sekaligus</summary>
+     <textarea id="bulkIn" placeholder="Satu resi per baris"></textarea>
+     <button class="btn" id="bulkBtn" type="button" style="margin-top:8px">Masukkan semua</button>
+    </details>
    </div>
    <div>
     <div class="card">
      <h2>Antrian siap kirim</h2>
-     <p class="sub">Paket yang sudah discan tapi belum masuk surat jalan. Merah = selisih dari surat jalan sebelumnya.</p>
+     <p class="sub">Sudah discan, belum masuk surat jalan. Merah = selisih dari surat jalan sebelumnya.</p>
      <div id="queue"></div>
     </div>
     <div class="card">
      <div class="row"><h2 style="flex:2">Scan hari ini</h2><span class="note" id="todayCount" style="flex:none"></span></div>
-     <div class="scroll"><table class="stack"><thead><tr><th>Jam</th><th>Resi</th><th>Ekspedisi</th><th>Marketplace</th><th>Oleh</th><th>Status</th><th></th></tr></thead><tbody id="todayList"></tbody></table></div>
+     <div class="scroll"><table class="stack"><thead><tr><th>Jam</th><th>Resi</th><th>Ekspedisi</th><th>Marketplace</th><th>PIC</th><th>Status</th><th></th></tr></thead><tbody id="todayList"></tbody></table></div>
      <div id="todayEmpty"></div>
     </div>
    </div>
   </div>
  </section>
 
- <!-- SURAT JALAN -->
+ <!-- 2 SURAT JALAN -->
  <section class="view" id="v-surat-jalan">
   <div class="g2">
    <div class="card">
     <h2>Buat surat jalan</h2>
     <p class="sub">Satu surat jalan untuk satu ekspedisi &amp; satu kurir. Nomor dibuat otomatis oleh server.</p>
     <label for="sjEksp">Ekspedisi</label><select id="sjEksp"></select>
-    <label for="sjKi">Kurir Hypospot (internal)</label><input id="sjKi" list="dlKi" placeholder="Nama kurir internal" autocomplete="off">
+    <label for="sjKi">Kurir Hypospot (internal)</label><input id="sjKi" list="dlKi" autocomplete="off">
     <datalist id="dlKi"></datalist>
     <label for="sjKe">Kurir ekspedisi (eksternal)</label><input id="sjKe" list="dlKe" placeholder="Bisa diisi saat serah terima" autocomplete="off">
     <datalist id="dlKe"></datalist>
@@ -100,24 +230,21 @@
     <label for="sjTuj">Tujuan serah terima</label>
     <input id="sjTuj" list="dlTuj" placeholder="mis. Pickup di gudang / Drop point J&T Grogol" autocomplete="off">
     <datalist id="dlTuj"><option value="Pickup di gudang Hypospot"></option></datalist>
-    <button class="btn pri" id="sjCreate" style="width:100%;margin-top:18px">Buat surat jalan</button>
+    <button class="btn pri" id="sjCreate" type="button" style="width:100%;margin-top:18px">Buat surat jalan</button>
     <div class="fb" id="fbSj"></div>
    </div>
    <div>
     <div class="card">
-     <div class="row"><h2 style="flex:2">Resi yang dimasukkan</h2><button class="btn sm" id="sjAll" style="flex:none">Kosongkan</button></div>
+     <div class="row"><h2 style="flex:2">Resi yang dimasukkan</h2><button class="btn sm" id="sjAll" type="button" style="flex:none">Kosongkan</button></div>
      <p class="sub" id="sjPickInfo"></p>
      <div id="sjPick"></div>
     </div>
-    <div class="card">
-     <h2>Surat jalan menunggu serah terima</h2>
-     <div id="openList"></div>
-    </div>
+    <div class="card"><h2>Surat jalan menunggu serah terima</h2><div id="openList"></div></div>
    </div>
   </div>
  </section>
 
- <!-- SERAH TERIMA -->
+ <!-- 3 SERAH TERIMA -->
  <section class="view" id="v-serah-terima">
   <div class="card">
    <div class="row">
@@ -125,7 +252,7 @@
     <div style="flex:1 1 220px"><label for="stFind" style="margin-top:0">atau scan barcode surat jalan</label><input id="stFind" placeholder="SJ/HPS/…" autocomplete="off"></div>
    </div>
   </div>
-  <div id="stEmpty" class="card"><div class="empty">Belum ada surat jalan yang dipilih. Buat dulu di tab “Buat Surat Jalan”, atau pilih dari daftar di atas.</div></div>
+  <div id="stEmpty" class="card"><div class="empty">Pilih surat jalan di atas, atau buat dulu di tab “Buat Surat Jalan”.</div></div>
   <div id="stPanel" hidden>
    <div class="card">
     <div class="row"><h2 id="stTitle" style="flex:3"></h2><span id="stTag" style="flex:none"></span></div>
@@ -156,9 +283,9 @@
      <div class="sig"><div class="hd"><span>TTD Kurir Ekspedisi</span><button class="x" data-clear="ke" type="button">Hapus</button></div><canvas id="padKe"></canvas></div>
     </div>
     <div class="row" style="margin-top:18px">
-     <button class="btn bad" id="stCancel" style="flex:0 1 auto">Batalkan surat jalan</button>
-     <button class="btn" id="stPrint" style="flex:0 1 auto">Cetak draf (TTD basah)</button>
-     <button class="btn gold" id="stFinish" style="flex:2 1 240px">Selesai, simpan &amp; cetak</button>
+     <button class="btn bad" id="stCancel" type="button" style="flex:0 1 auto">Batalkan surat jalan</button>
+     <button class="btn" id="stPrint" type="button" style="flex:0 1 auto">Cetak draf (TTD basah)</button>
+     <button class="btn gold" id="stFinish" type="button" style="flex:2 1 240px">Selesai, simpan &amp; cetak</button>
     </div>
     <div class="fb" id="fbFin"></div>
    </div>
@@ -169,37 +296,24 @@
  <section class="view" id="v-lacak">
   <div class="card">
    <h2>Lacak resi</h2>
-   <p class="sub">Ketik minimal 4 karakter: kapan discan, masuk surat jalan apa, diserahkan ke siapa. Data diambil langsung dari spreadsheet.</p>
+   <p class="sub">Ketik minimal 4 karakter: kapan discan, masuk surat jalan apa, diserahkan ke siapa (dari tab LOG).</p>
    <input id="trkIn" class="scan" placeholder="Cari / scan nomor resi" autocomplete="off" spellcheck="false">
    <div id="trkRes"></div>
   </div>
   <div class="card">
    <div class="row" style="align-items:end">
     <div style="flex:2 1 200px"><h2>Riwayat surat jalan</h2></div>
-    <div><label for="hEksp">Ekspedisi</label><select id="hEksp"></select></div>
-    <div><label for="hStat">Status</label><select id="hStat"><option value="">Semua</option><option>Menunggu serah terima</option><option>Selesai</option><option>Selesai (ada selisih)</option><option>Batal</option></select></div>
     <div><label for="hFrom">Dari</label><input id="hFrom" type="date"></div>
     <div><label for="hTo">Sampai</label><input id="hTo" type="date"></div>
+    <button class="btn pri" id="hLoad" type="button" style="flex:none">Tampilkan</button>
    </div>
-   <div class="row" style="margin-top:12px">
-    <button class="btn sm pri" id="hLoad" style="flex:none">Tampilkan</button>
-    <button class="btn sm" id="hCsv" style="flex:none">Unduh CSV</button>
-    <span class="note" id="hInfo"></span>
-   </div>
-   <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Tanggal</th><th>No. surat jalan</th><th>Ekspedisi</th><th>Kurir Hypospot</th><th>Kurir ekspedisi</th><th class="n">Paket</th><th class="n">Selisih</th><th>Status</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div>
-   <div id="hEmpty"></div>
+   <p class="note" id="hInfo" style="margin-top:10px"></p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Tanggal</th><th>No. surat jalan</th><th>Ekspedisi</th><th>Kurir Hypospot</th><th>Kurir ekspedisi</th><th class="n">Paket</th><th class="n">Selisih</th><th>Status</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div>
   </div>
  </section>
 
- <!-- PENGATURAN -->
- <section class="view" id="v-pengaturan">
-  <div class="card" style="margin-bottom:20px;border-top:4px solid var(--gold)">
-   <h2>Koneksi spreadsheet</h2>
-   <p class="sub">Website ini (GitHub Pages) membaca dan menulis data lewat API Google Apps Script. Semua input tersimpan di spreadsheet: RESI, SURAT_JALAN, SJ_DETAIL, LOG, KURIR, DASHBOARD.</p>
-   <p class="note" id="apiInfo"></p>
-   <div class="row" style="margin-top:10px"><button class="btn sm" id="apiTest" style="flex:none">Tes koneksi</button><button class="btn sm" id="apiRetry" style="flex:none">Kirim ulang data tertunda</button></div>
-   <div class="fb" id="fbApi"></div>
-  </div>
+ <!-- PENGATURAN CETAK (per perangkat) -->
+ <section class="view" id="v-cetak">
   <div class="g2">
    <div class="card">
     <h2>Kop surat jalan</h2>
@@ -207,31 +321,375 @@
     <label for="cPt">Nama perusahaan</label><input id="cPt">
     <label for="cAlamat">Alamat</label><input id="cAlamat">
     <label for="cTelp">Telepon / WhatsApp</label><input id="cTelp">
-    <label for="cKurir">Daftar kurir Hypospot (satu nama per baris)</label><textarea id="cKurir"></textarea>
    </div>
    <div class="card">
-    <h2>Cetak &amp; aturan</h2>
+    <h2>Cetak</h2>
     <label class="switch"><input type="checkbox" id="cAuto"> Cetak otomatis setelah kedua kurir tanda tangan</label>
-    <label class="switch"><input type="checkbox" id="cStrict"> Wajib catatan jika ada paket belum cocok</label>
     <label for="cKertas">Ukuran kertas</label>
     <select id="cKertas"><option value="A4">A4 (printer biasa)</option><option value="80">Thermal 80 mm</option></select>
     <label for="cRangkap">Jumlah rangkap</label>
     <select id="cRangkap"><option value="1">1 lembar</option><option value="2">2 rangkap (Arsip Hypospot + Ekspedisi)</option></select>
-    <button class="btn pri" id="cSave" style="width:100%;margin-top:18px">Simpan pengaturan</button>
-    <p class="note" id="cNote" style="margin-top:10px"></p>
-    <p class="note">Tips PC gudang: tambahkan <b>--kiosk-printing</b> pada shortcut Chrome agar surat jalan langsung tercetak tanpa dialog.</p>
+    <button class="btn pri" id="cSave" type="button" style="width:100%;margin-top:18px">Simpan di perangkat ini</button>
+    <p class="note" style="margin-top:12px">Tips PC gudang: tambahkan <b>--kiosk-printing</b> pada shortcut Chrome agar langsung tercetak tanpa dialog.</p>
    </div>
   </div>
  </section>
 </main>
-</div>
 
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/api.js"></script>
-<script src="assets/js/app.js"></script>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const ms=v=>typeof v==='number'?v:(v?new Date(v).getTime()||0:0);
+const fT=t=>t?new Date(ms(t)).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'-';
+const fD=t=>t?new Date(ms(t)).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'-';
+const fDT=t=>t?new Date(ms(t)).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
+const isToday=t=>t&&dayKey(new Date(ms(t)))===dayKey();
+const clean=r=>String(r||'').trim().toUpperCase().replace(/\s+/g,'');
+const okResi=r=>/^[A-Z0-9][A-Z0-9\-_.]{5,39}$/.test(r);
+const arr=v=>Array.isArray(v)?v:[];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- master ---------- */
+const EKSP=['Shopee Express (SPX)','J&T Express','J&T Cargo','JNE','SiCepat','AnterAja','Ninja Xpress','ID Express','Pos Indonesia','Lion Parcel','GoSend / Grab','Lainnya'];
+const MP=['Shopee','TikTok Shop','Tokopedia','Offline / Reseller','Lainnya'];
+const RULES=[[/^SPXID/,'Shopee Express (SPX)'],[/^(JP|JD|JO)\d{9,}$/,'J&T Express'],[/^(NLID|NVID|NJV)/,'Ninja Xpress'],[/^(IDS|IDE|IDD)\d/,'ID Express'],[/^00\d{10}$/,'SiCepat'],[/^(10|11)\d{10,12}$/,'AnterAja'],[/^(CGK|BDO|SUB|JKT|TGR|BKI|MES|DPS|SRG|JOG|SOC)[A-Z0-9]{8,}$/,'JNE']];
+const detect=r=>{for(const[re,k]of RULES)if(re.test(r))return k;return''};
+const R={SIAP:'Siap kirim',SJ:'Di surat jalan',DONE:'Diserahkan',SEL:'Selisih',HAPUS:'Dihapus'};
+const SS={OPEN:'Menunggu serah terima',DONE:'Selesai',DONE_SEL:'Selesai (ada selisih)',BATAL:'Batal'};
+const D={BELUM:'Belum dicek',OK:'Cocok',SEL:'Selisih'};
+const TAGC={[R.SIAP]:'siap',[R.SJ]:'sj',[R.DONE]:'done',[R.SEL]:'selisih',[R.HAPUS]:'batal',[SS.OPEN]:'sj',[SS.DONE]:'done',[SS.DONE_SEL]:'selisih',[SS.BATAL]:'batal'};
+const tag=st=>`<span class="tag t-${TAGC[st]||'siap'}">${esc(st)}</span>`;
+const DEFC={brand:'Hypospot Shoes Care',pt:'PT Hypospot Amerta Sejahtera',alamat:'Jl. Dr. Susilo VI No. 4A, Grogol, Jakarta Barat',telp:'',auto:true,kertas:'A4',rangkap:'2'};
+let CFG={...DEFC,...ls.get('hypotech_sj_cetak',{})};
+
+/* ---------- state ---------- */
+const S={resi:new Map(),sj:new Map(),det:new Map(),ttd:new Map(),extra:new Map(),cur:null,hist:[],live:false};
+const detOf=no=>S.det.get(no)||new Map();
+const live=no=>[...detOf(no).values()];
+const queueOf=e=>[...S.resi.values()].filter(r=>(r.Status===R.SIAP||r.Status===R.SEL)&&(!e||r.Ekspedisi===e)).sort((a,b)=>ms(a.Scan_At)-ms(b.Scan_At));
+function putResi(r){const c=S.resi.get(r.Resi);if(c&&c._p)return;S.resi.set(r.Resi,r)}
+function putSJ(res){
+  if(!res)return;
+  if(res.sj){const s=res.sj;if(s.TTD_Hypospot!==undefined){S.ttd.set(s.No_SJ,{ki:s.TTD_Hypospot,ke:s.TTD_Ekspedisi});delete s.TTD_Hypospot;delete s.TTD_Ekspedisi}S.sj.set(s.No_SJ,s);
+    const m=new Map();for(const d of arr(res.det)){const c=detOf(s.No_SJ).get(d.Resi);m.set(d.Resi,c&&c._p?c:d)}S.det.set(s.No_SJ,m)}
+  arr(res.resi).forEach(putResi);
+}
+function muatData(d){
+  const pend=[...S.resi.values()].filter(r=>r._p);
+  S.resi=new Map();arr(d.resi).forEach(r=>S.resi.set(r.Resi,r));pend.forEach(r=>S.resi.set(r.Resi,r));
+  const oldDet=S.det;S.sj=new Map();S.det=new Map();
+  arr(d.sj).forEach(s=>S.sj.set(s.No_SJ,s));
+  arr(d.det).forEach(x=>{if(!S.det.has(x.No_SJ))S.det.set(x.No_SJ,new Map());const c=oldDet.get(x.No_SJ)?.get(x.Resi);S.det.get(x.No_SJ).set(x.Resi,c&&c._p?c:x)});
+}
+
+/* ---------- UI umum ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),4200)}
+function modal(title,html,acts){const b=$('#mbox');b.innerHTML=`<h2>${esc(title)}</h2><div style="margin:10px 0 18px">${html}</div><div class="row" id="mActs"></div>`;
+  const w=b.querySelector('#mActs');for(const a of acts){const x=document.createElement('button');x.type='button';x.className='btn '+(a.k||'');x.textContent=a.l;x.onclick=()=>{$('#modal').classList.remove('show');a.f&&a.f()};w.appendChild(x)}
+  $('#modal').classList.add('show')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')});
+function fb(el,kind,html,acts=[]){el.className='fb show '+kind;el.innerHTML=html+(acts.length?'<div class="acts"></div>':'');const w=el.querySelector('.acts');
+  for(const a of acts){const x=document.createElement('button');x.type='button';x.className='btn sm '+(a.k||'');x.textContent=a.l;x.onclick=a.f;w.appendChild(x)}}
+const hideFb=el=>{el.className='fb'};
+let actx;function beep(ok){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=ok?1046:196;o.type=ok?'sine':'square';g.gain.value=.08;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+(ok?.09:.35))}catch(e){}}
+
+/* ---------- koneksi: baca = JSONP, tulis = POST text/plain (pola sama dengan dashboard Hypotech) ---------- */
+const PICK='hypotech_sj_pic';
+function picNow(){return $('#pic').value.trim()}
+function jsonp(params){return new Promise((res,rej)=>{const u=$('#apiUrl').value.trim(),k=$('#apiKey').value;if(!u||!k)return rej(new Error('Belum terhubung: isi Sumber data'));
+  const cb='hsj_'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script'),t=setTimeout(()=>{cl();rej(new Error('Waktu habis'))},40000);
+  function cl(){clearTimeout(t);delete window[cb];s.remove()}
+  window[cb]=d=>{cl();d&&d.error?rej(new Error(d.error)):res(d)};s.onerror=()=>{cl();rej(new Error('Gagal memuat (cek URL /exec)'))};
+  const q=Object.entries(params).map(([a,b])=>a+'='+encodeURIComponent(b)).join('&');
+  s.src=u+(u.includes('?')?'&':'?')+q+'&key='+encodeURIComponent(k)+'&callback='+cb;document.head.appendChild(s)})}
+async function post(body){const pic=picNow();if(!pic)throw new Error('Isi PIC (nama kamu) di bagian atas dulu');const u=$('#apiUrl').value.trim(),k=$('#apiKey').value;if(!u||!k)throw new Error('Belum terhubung: isi Sumber data');
+  let r;try{r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:k,pic},body))})}catch(e){throw Object.assign(new Error('Tidak terhubung ke server'),{net:true})}
+  let j;try{j=await r.json()}catch(e){throw Object.assign(new Error('Respon server tidak valid. Cek deploy Apps Script (Anyone, versi terbaru).'),{net:true})}
+  if(j.error)throw new Error(j.error);return j}
+function badge(txt,cls){const b=$('#badge');b.className='pill '+(cls||'');b.textContent=txt}
+
+/* antrian scan & cek: dikumpulkan lalu dikirim sekaligus; bila internet putus disimpan dan dikirim ulang */
+let OUT=ls.get('hypotech_sj_out',[]),busy=false,qt;
+const saveOut=()=>ls.set('hypotech_sj_out',OUT);
+function antre(op,item,no){OUT.push({op,no:no||'',item});saveOut();clearTimeout(qt);qt=setTimeout(kirim,700);status()}
+async function kirim(){
+  if(busy||!OUT.length||!S.live||!picNow())return;busy=true;status();
+  const op=OUT[0].op,no=OUT[0].no,batch=[];for(const x of OUT){if(x.op!==op||x.no!==no||batch.length>=100)break;batch.push(x)}
+  try{
+    const r=await post(op==='scan'?{op:'scan',items:batch.map(b=>b.item)}:{op:'cek',no,items:batch.map(b=>b.item)});
+    OUT.splice(0,batch.length);saveOut();
+    arr(r.hasil).forEach((h,i)=>{const it=batch[i].item;
+      if(op==='scan'){const loc=S.resi.get(it.resi);
+        if(h.hasil==='OK')S.resi.set(h.data.Resi,h.data);
+        else if(h.hasil==='DUPLIKAT'){S.resi.set(h.data.Resi,h.data);if(loc&&loc._p){beep(0);toast(`${h.resi} ternyata sudah discan ${h.data.Scan_By?'oleh '+h.data.Scan_By:''} (${h.data.Status})`)}}
+        else{S.resi.delete(it.resi);toast(`${h.resi}: format resi ditolak`)}}
+      else{const d=detOf(no).get(it.resi);if(d){delete d._p;if(h.hasil!=='COCOK'&&h.hasil!=='SUDAH'){d.Status=D.BELUM;toast(`${it.resi}: ${h.hasil}`)}}}});
+    badge('Live · Google Sheets','ok');
+  }catch(e){
+    if(e.net){badge(`Offline · ${OUT.length} tertunda`,'warn')}
+    else{OUT.splice(0,batch.length);saveOut();
+      batch.forEach(b=>{if(op==='scan'){const x=S.resi.get(b.item.resi);if(x&&x._p)S.resi.delete(b.item.resi)}else{const d=detOf(no).get(b.item.resi);if(d){delete d._p;d.Status=D.BELUM}}});
+      toast('Gagal simpan: '+e.message)}
+  }
+  busy=false;renderAll();if(OUT.length&&badge&&!$('#badge').className.includes('warn'))setTimeout(kirim,200)}
+function status(){if(!S.live)return;const n=OUT.length;if(n)badge(`Menyimpan ${n}…`,'');else if(!$('#badge').className.includes('warn'))badge('Live · Google Sheets','ok')}
+setInterval(kirim,8000);addEventListener('online',kirim);
+async function flush(max=8000){const t0=Date.now();while((OUT.length||busy)&&Date.now()-t0<max){if(!busy)kirim();await new Promise(r=>setTimeout(r,250))}}
+
+/* ---------- muat data ---------- */
+async function muat(diam){
+  const u=$('#apiUrl').value.trim(),k=$('#apiKey').value;if(!u||!k){$('#cfg').classList.add('on');return}
+  if(!diam)badge('Memuat…','');
+  try{const d=await jsonp({action:'data'});muatData(d);S.live=true;
+    try{localStorage.setItem('hypotech_sj_api',u);simpanK(k)}catch(e){}
+    $('#cfg').classList.remove('on');badge(OUT.length?`Menyimpan ${OUT.length}…`:'Live · '+(d.diperbarui||''),'ok');$('#cfgInfo').textContent='';
+    renderAll();kirim()}
+  catch(e){badge('Gagal: '+e.message,'warn');$('#cfgInfo').textContent=e.message;if(!diam)$('#cfg').classList.add('on')}}
+$('#cfgBtn').onclick=()=>$('#cfg').classList.toggle('on');
+$('#loadBtn').onclick=()=>muat();
+$('#resetBtn').onclick=()=>{try{hapusK();localStorage.removeItem('hypotech_sj_api')}catch(e){}$('#apiKey').value='';S.live=false;badge('Belum terhubung','')};
+setInterval(()=>{if(!document.hidden&&S.live&&!busy&&!OUT.length)muat(true)},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.live&&!OUT.length)muat(true)});
+
+/* PIC (dipakai di kolom Scan_By / Cek_By / LOG) */
+const PICS=ls.get('hypotech_sj_pics',[]);
+$('#dlPic').innerHTML=PICS.map(p=>`<option value="${esc(p)}"></option>`).join('');
+try{$('#pic').value=localStorage.getItem(PICK)||''}catch(e){}
+$('#pic').addEventListener('change',()=>{const v=picNow();try{localStorage.setItem(PICK,v)}catch(e){}if(v&&!PICS.includes(v)){PICS.push(v);ls.set('hypotech_sj_pics',PICS.slice(-20))}kirim()});
+
+/* ---------- routing ---------- */
+const VIEWS=['scan','surat-jalan','serah-terima','lacak','cetak'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'scan';
+  for(const x of VIEWS)$('#v-'+x).classList.toggle('on',x===v);
+  for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v);
+  if(v==='scan')setTimeout(()=>$('#scanIn').focus(),50);
+  if(v==='serah-terima'){bukaSJ(S.cur);setTimeout(()=>{pads.ki.fit();pads.ke.fit();if(S.cur)$('#stScan').focus()},50)}}
+addEventListener('hashchange',route);
+
+/* =========================================================
+ *  1. SCAN GUDANG
+ * ========================================================= */
+const act={e:ls.get('hypotech_sj_eksp',EKSP[0]),mp:ls.get('hypotech_sj_mp','Shopee')};if(!EKSP.includes(act.e))act.e=EKSP[0];
+$('#mpSel').innerHTML=['<option value="">—</option>',...MP.map(m=>`<option ${m===act.mp?'selected':''}>${esc(m)}</option>`)].join('');
+$('#mpSel').onchange=e=>{act.mp=e.target.value;ls.set('hypotech_sj_mp',act.mp)};
+$('#ekspChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;act.e=b.dataset.k;ls.set('hypotech_sj_eksp',act.e);renderChips();$('#scanIn').focus()};
+function renderChips(){const q=queueOf();$('#ekspChips').innerHTML=EKSP.map(n=>{const c=q.filter(x=>x.Ekspedisi===n).length;return`<button type="button" class="chip ${n===act.e?'on':''}" data-k="${esc(n)}">${esc(n)}${c?`<small>${c}</small>`:''}</button>`}).join('')}
+function addLocal(r,e,mp){S.resi.set(r,{Resi:r,Ekspedisi:e,Marketplace:mp||'',Status:R.SIAP,No_SJ:'',Scan_At:Date.now(),Scan_By:picNow(),_p:true});antre('scan',{resi:r,eksp:e,mp:mp||''})}
+function siap(el){if(!S.live){fb(el,'bad','Belum terhubung. Klik <b>Sumber data</b>, isi URL dan kunci, lalu Muat.');return false}if(!picNow()){fb(el,'bad','Isi <b>PIC</b> (nama kamu) di bagian atas dulu.');$('#pic').focus();return false}return true}
+function doScan(raw,force){const el=$('#fbScan'),r=clean(raw);if(!r||!siap(el))return;
+  if(!okResi(r)){beep(0);return fb(el,'bad',`Format resi tidak dikenali: <span class="big">${esc(r)}</span>`)}
+  const ex=S.resi.get(r);
+  if(ex&&ex.Status!==R.HAPUS&&!force){beep(0);return fb(el,'warn',`<span class="big">${esc(r)}</span>Sudah discan ${esc(fDT(ex.Scan_At))} oleh ${esc(ex.Scan_By||'-')} · ${esc(ex.Ekspedisi)} · ${esc(ex.Status)}${ex.No_SJ?' · '+esc(ex.No_SJ):''}`)}
+  const d=detect(r);
+  if(d&&d!==act.e&&!force){beep(0);return fb(el,'warn',`<span class="big">${esc(r)}</span>Resi ini terlihat seperti <b>${esc(d)}</b>, tapi ekspedisi aktif <b>${esc(act.e)}</b>. Pisahkan paketnya dulu.`,[
+    {l:`Simpan sebagai ${d}`,k:'gold',f:()=>{addLocal(r,d,act.mp);beep(1);fb(el,'ok',`<span class="big">✓ ${esc(r)}</span>Masuk antrian ${esc(d)}`);renderAll();$('#scanIn').focus()}},
+    {l:`Tetap ${act.e}`,f:()=>doScan(r,true)},{l:'Batal',f:()=>{hideFb(el);$('#scanIn').focus()}}])}
+  addLocal(r,act.e,act.mp);beep(1);fb(el,'ok',`<span class="big">✓ ${esc(r)}</span>Masuk antrian ${esc(act.e)}${act.mp?' · '+esc(act.mp):''}`);renderAll()}
+$('#scanIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value;e.target.value='';doScan(v)}});
+$('#bulkBtn').onclick=()=>{const el=$('#fbScan');if(!siap(el))return;const rs=[...new Set($('#bulkIn').value.split(/[\s,;]+/).map(clean).filter(Boolean))];let n=0;const skip=[];
+  for(const r of rs){const ex=S.resi.get(r);if(!okResi(r)||(ex&&ex.Status!==R.HAPUS)){skip.push(r);continue}addLocal(r,detect(r)||act.e,act.mp);n++}
+  $('#bulkIn').value='';fb(el,n?'ok':'warn',`${n} resi masuk antrian.${skip.length?` ${skip.length} dilewati (duplikat/format salah).`:''}`);renderAll()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const r=b.dataset.del;
+  modal('Hapus resi dari antrian?',`<p><b class="resi">${esc(r)}</b> ditandai Dihapus (salah scan / pesanan batal). Riwayat tetap ada di LOG.</p><label for="delWhy">Alasan</label><input id="delWhy">`,
+    [{l:'Batal'},{l:'Hapus',k:'bad',f:async()=>{try{const x=await post({op:'hapus',resi:r,alasan:($('#delWhy')||{}).value||''});putResi(x.resi);renderAll();toast('Resi dihapus dari antrian')}catch(er){toast(er.message)}}}])});
+
+/* =========================================================
+ *  2. BUAT SURAT JALAN
+ * ========================================================= */
+const unpicked=new Set();
+$('#sjEksp').onchange=()=>{unpicked.clear();renderPick();fillKurir()};
+$('#sjAll').onclick=()=>{const q=queueOf($('#sjEksp').value);if(unpicked.size)unpicked.clear();else q.forEach(x=>unpicked.add(x.Resi));renderPick()};
+$('#sjPick').addEventListener('change',e=>{const c=e.target.closest('input[data-r]');if(!c)return;c.checked?unpicked.delete(c.dataset.r):unpicked.add(c.dataset.r);pickInfo()});
+function pickInfo(){const e=$('#sjEksp').value,q=queueOf(e),n=q.filter(x=>!unpicked.has(x.Resi)).length;$('#sjPickInfo').textContent=`${n} dari ${q.length} resi dipilih untuk ${e}.`;$('#sjAll').textContent=unpicked.size?'Pilih semua':'Kosongkan'}
+function renderPick(){const q=queueOf($('#sjEksp').value);
+  $('#sjPick').innerHTML=q.length?`<div class="chkl">${q.map(x=>`<label><input type="checkbox" data-r="${esc(x.Resi)}" ${unpicked.has(x.Resi)?'':'checked'} ${x._p?'disabled':''}><span class="resi" style="flex:1">${esc(x.Resi)}${x._p?'<span class="pdot" title="sedang disimpan"></span>':''}</span>${x.Status===R.SEL?tag(R.SEL):''}<span class="note">${esc(x.Marketplace||'')} · ${esc(fD(x.Scan_At))}</span></label>`).join('')}</div>`:'<div class="empty">Antrian ekspedisi ini kosong. Scan resi dulu di tab “Scan Gudang”.</div>';pickInfo()}
+function kurirList(){const ki=new Set(),ke=new Map();for(const s of S.sj.values()){if(s.Kurir_Hypospot)ki.add(s.Kurir_Hypospot);if(s.Kurir_Ekspedisi)ke.set(s.Ekspedisi+'|'+s.Kurir_Ekspedisi,s)}return{ki:[...ki],ke}}
+function fillKurir(){const{ki,ke}=kurirList(),e=$('#sjEksp').value;$('#dlKi').innerHTML=ki.map(n=>`<option value="${esc(n)}"></option>`).join('');
+  $('#dlKe').innerHTML=[...ke.values()].filter(s=>!e||s.Ekspedisi===e).map(s=>`<option value="${esc(s.Kurir_Ekspedisi)}"></option>`).join('')}
+function autoKe(nm,hp,pl,e){const s=kurirList().ke.get(e+'|'+nm.value.trim());if(s){if(!hp.value)hp.value=s.HP||'';if(!pl.value)pl.value=s.Plat||''}}
+$('#sjKe').onchange=()=>autoKe($('#sjKe'),$('#sjHp'),$('#sjPlat'),$('#sjEksp').value);
+$('#sjCreate').onclick=async e=>{const el=$('#fbSj');if(!siap(el))return;const eksp=$('#sjEksp').value,ki=$('#sjKi').value.trim();
+  const list=queueOf(eksp).filter(x=>!unpicked.has(x.Resi)&&!x._p).map(x=>x.Resi);
+  if(!ki)return fb(el,'bad','Isi nama kurir Hypospot.');if(!list.length)return fb(el,'bad','Belum ada resi yang dipilih.');
+  e.target.disabled=true;fb(el,'warn','Membuat surat jalan…');
+  try{await flush();const r=await post({op:'buat_sj',eksp,ki,ke:$('#sjKe').value.trim(),hp:$('#sjHp').value.trim(),plat:$('#sjPlat').value.trim(),tujuan:$('#sjTuj').value.trim(),resi:list});
+    putSJ(r);unpicked.clear();hideFb(el);['#sjKe','#sjHp','#sjPlat'].forEach(k=>$(k).value='');
+    toast(arr(r.dilewati).length?`${r.sj.No_SJ} dibuat · ${r.dilewati.length} resi dilewati`:`${r.sj.No_SJ} dibuat · ${r.sj.Total} paket`);
+    S.cur=r.sj.No_SJ;pads.ki.clear();pads.ke.clear();location.hash='serah-terima';renderAll()}
+  catch(er){fb(el,'bad',esc(er.message))}finally{e.target.disabled=false}};
+function renderOpen(){const o=[...S.sj.values()].filter(s=>s.Status===SS.OPEN).sort((a,b)=>ms(b.Dibuat_At)-ms(a.Dibuat_At));
+  $('#openList').innerHTML=o.length?o.map(s=>{const d=live(s.No_SJ),n=d.filter(x=>x.Status===D.OK).length;return`<div class="q"><b class="c">${d.length}</b><div class="nm"><b>${esc(s.No_SJ)}</b><small>${esc(s.Ekspedisi)} · ${esc(s.Kurir_Hypospot)} → ${esc(s.Kurir_Ekspedisi||'kurir belum diisi')} · cocok ${n}/${d.length}</small></div><button type="button" class="btn sm" data-open="${esc(s.No_SJ)}">Serah terima</button></div>`}).join(''):'<div class="empty">Tidak ada surat jalan yang menunggu.</div>'}
+document.addEventListener('click',e=>{let b;if((b=e.target.closest('[data-open]'))){S.cur=b.dataset.open;pads.ki.clear();pads.ke.clear();location.hash='serah-terima';route()}
+  else if((b=e.target.closest('[data-mk]'))){$('#sjEksp').value=b.dataset.mk;unpicked.clear();renderPick();fillKurir();location.hash='surat-jalan'}});
+
+/* =========================================================
+ *  3. SERAH TERIMA & TTD
+ * ========================================================= */
+const SJ=()=>S.cur?S.sj.get(S.cur):null;
+async function bukaSJ(no){renderST();if(!no||!S.live)return;try{const r=await jsonp({action:'sj',no});putSJ(r);renderAll()}catch(e){toast('Gagal memuat isi surat jalan: '+e.message)}}
+function Pad(cv){let st=[],dr=null;const ctx=cv.getContext('2d');
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;draw()}
+  function draw(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.lineWidth=Math.max(2,cv.width/260);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#111';
+    for(const s of st){ctx.beginPath();s.forEach((p,i)=>{const x=p[0]*cv.width,y=p[1]*cv.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}}
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);dr=[pt(e)];st.push(dr);draw()});
+  cv.addEventListener('pointermove',e=>{if(!dr)return;dr.push(pt(e));draw()});
+  const up=()=>{dr=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  return{fit,clear(){st=[];draw()},empty:()=>!st.some(s=>s.length>2),
+    png(){const o=document.createElement('canvas');o.width=420;o.height=160;const c=o.getContext('2d');c.lineWidth=3;c.lineCap='round';c.lineJoin='round';c.strokeStyle='#111';
+      for(const s of st){c.beginPath();s.forEach((p,i)=>{i?c.lineTo(p[0]*420,p[1]*160):c.moveTo(p[0]*420,p[1]*160)});c.stroke()}return o.toDataURL('image/png')}}}
+const pads={ki:Pad($('#padKi')),ke:Pad($('#padKe'))};
+new ResizeObserver(()=>{pads.ki.fit();pads.ke.fit()}).observe($('#padKi'));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(b)pads[b.dataset.clear].clear()});
+$('#stSel').onchange=e=>{S.cur=e.target.value||null;pads.ki.clear();pads.ke.clear();bukaSJ(S.cur);setTimeout(()=>{pads.ki.fit();pads.ke.fit()},30)};
+$('#stFind').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const v=clean(e.target.value);e.target.value='';
+  const s=[...S.sj.values()].find(x=>clean(x.No_SJ)===v);if(!s)return toast('Surat jalan tidak ditemukan');S.cur=s.No_SJ;bukaSJ(s.No_SJ);setTimeout(()=>{pads.ki.fit();pads.ke.fit();$('#stScan').focus()},30)});
+let updT;
+[['#stKi','Kurir_Hypospot'],['#stKe','Kurir_Ekspedisi'],['#stHp','HP'],['#stPlat','Plat'],['#stNote','Catatan']].forEach(([sel,f])=>$(sel).addEventListener('input',()=>{
+  const s=SJ();if(!s||s.Status!==SS.OPEN)return;s[f]=$(sel).value.trim();clearTimeout(updT);
+  updT=setTimeout(()=>post({op:'ubah_sj',no:s.No_SJ,ki:s.Kurir_Hypospot,ke:s.Kurir_Ekspedisi,hp:s.HP,plat:s.Plat,catatan:s.Catatan}).catch(()=>{}),1200)}));
+$('#stKe').onchange=()=>{const s=SJ();if(s)autoKe($('#stKe'),$('#stHp'),$('#stPlat'),s.Ekspedisi)};
+async function stScan(raw){const s=SJ(),el=$('#fbSt');if(!s||s.Status!==SS.OPEN||!siap(el))return;const r=clean(raw);if(!r)return;
+  const hit=[...S.sj.values()].find(x=>clean(x.No_SJ)===r);if(hit){S.cur=hit.No_SJ;bukaSJ(hit.No_SJ);return}
+  const d=detOf(s.No_SJ).get(r);
+  if(d){if(d.Status===D.OK){beep(0);return fb(el,'warn',`<span class="big">${esc(r)}</span>Sudah dicocokkan sebelumnya.`)}
+    Object.assign(d,{Status:D.OK,Cek_At:Date.now(),Cek_By:picNow(),_p:true});antre('cek',{resi:r,t:Date.now()},s.No_SJ);beep(1);
+    const n=live(s.No_SJ);fb(el,'ok',`<span class="big">✓ ${esc(r)}</span>Cocok · ${n.filter(x=>x.Status===D.OK).length}/${n.length}`);return renderST()}
+  beep(0);if(!S.extra.has(s.No_SJ))S.extra.set(s.No_SJ,new Map());S.extra.get(s.No_SJ).set(r,{resi:r});
+  fb(el,'bad',`<span class="big">✕ ${esc(r)}</span>Tidak ada di surat jalan ini. Memeriksa…`);renderST();
+  try{const res=await post({op:'cek',no:s.No_SJ,items:[{resi:r}]}),h=arr(res.hasil)[0]||{},acts=[];let m=`<span class="big">✕ ${esc(r)}</span>`;
+    if(h.hasil==='BEDA_EKSPEDISI')m+=`Resi ini milik <b>${esc(h.info)}</b>, bukan ${esc(s.Ekspedisi)}. Jangan diserahkan ke kurir ini.`;
+    else if(h.hasil==='SJ_LAIN')m+=`Sudah tercatat di ${esc(h.info)}. Kemungkinan paket dobel, periksa fisiknya.`;
+    else if(h.hasil==='SUDAH_DISERAHKAN')m+=`Sudah diserahkan lewat ${esc(h.info)}. Periksa fisik paket.`;
+    else if(h.hasil==='ANTRIAN'){m+='Ada di antrian tapi belum masuk surat jalan ini.';acts.push({l:'Tambahkan ke surat jalan ini',k:'gold',f:()=>tambah(r,false)})}
+    else{m+='Belum pernah discan di gudang.';acts.push({l:'Daftarkan & tambahkan',k:'gold',f:()=>tambah(r,true)})}
+    fb(el,'bad',m,acts)}catch(e){fb(el,'bad',`<span class="big">✕ ${esc(r)}</span>Tidak ada di surat jalan ini. (${esc(e.message)})`)}}
+async function tambah(r,daftarkan){const s=SJ();if(!s)return;try{await flush();const res=await post({op:'tambah',no:s.No_SJ,resi:r,daftarkan,mp:act.mp});putSJ(res);S.extra.get(s.No_SJ)?.delete(r);beep(1);fb($('#fbSt'),'ok',`<span class="big">✓ ${esc(r)}</span>Ditambahkan &amp; cocok.`);renderAll();$('#stScan').focus()}catch(e){toast(e.message)}}
+$('#stScan').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value;e.target.value='';stScan(v)}});
+document.addEventListener('click',async e=>{const s=SJ();if(!s||s.Status!==SS.OPEN)return;let b;
+  if((b=e.target.closest('[data-man]'))){const d=detOf(s.No_SJ).get(b.dataset.man);if(!d)return;Object.assign(d,{Status:D.OK,Cek_At:Date.now(),_p:true});antre('cek',{resi:b.dataset.man,manual:true,t:Date.now()},s.No_SJ);renderAll()}
+  else if((b=e.target.closest('[data-unok]'))){try{await flush();putSJ(await post({op:'batal_cek',no:s.No_SJ,resi:b.dataset.unok}));renderAll()}catch(er){toast(er.message)}}
+  else if((b=e.target.closest('[data-rm]'))){const r=b.dataset.rm;try{await flush();putSJ(await post({op:'keluarkan',no:s.No_SJ,resi:r}));const x=S.resi.get(r);if(x){x.Status=R.SIAP;x.No_SJ=''}renderAll();toast(`${r} dikeluarkan & kembali ke antrian`)}catch(er){toast(er.message)}}
+  else if((b=e.target.closest('[data-unx]'))){S.extra.get(s.No_SJ)?.delete(b.dataset.unx);renderST()}});
+function renderST(){const open=[...S.sj.values()].filter(s=>s.Status===SS.OPEN).sort((a,b)=>ms(b.Dibuat_At)-ms(a.Dibuat_At)),s=SJ();
+  $('#stSel').innerHTML='<option value="">— pilih surat jalan —</option>'+open.concat(s&&s.Status!==SS.OPEN?[s]:[]).map(x=>`<option value="${esc(x.No_SJ)}" ${x.No_SJ===S.cur?'selected':''}>${esc(x.No_SJ)} · ${esc(x.Ekspedisi)} · ${live(x.No_SJ).length||x.Total} paket</option>`).join('');
+  $('#stEmpty').hidden=!!s;$('#stPanel').hidden=!s;if(!s)return;const done=s.Status!==SS.OPEN;
+  $('#stTitle').textContent=s.No_SJ;$('#stTag').innerHTML=tag(s.Status);
+  $('#stInfo').innerHTML=[['Ekspedisi',s.Ekspedisi],['Dibuat',fDT(s.Dibuat_At)],['Tujuan',s.Tujuan||'-'],['Dibuat oleh',s.Dibuat_Oleh||'-']].map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
+  const det=live(s.No_SJ),ok=det.filter(d=>d.Status===D.OK).sort((a,b)=>ms(b.Cek_At)-ms(a.Cek_At)),pend=det.filter(d=>d.Status!==D.OK),ex=[...(S.extra.get(s.No_SJ)||new Map()).values()];
+  $('#stCount').textContent=`${ok.length} / ${det.length} cocok`;$('#stBar').style.width=(det.length?ok.length/det.length*100:0)+'%';
+  $('#cOk').textContent=ok.length;$('#cPend').textContent=pend.length;$('#cBad').textContent=ex.length;
+  $('#lOk').innerHTML=ok.map(x=>`<li><span class="resi">${esc(x.Resi)}${x._p?'<span class="pdot" title="sedang disimpan"></span>':''}</span>${done?`<span class="note">${esc(fT(x.Cek_At))}</span>`:`<button type="button" class="x" data-unok="${esc(x.Resi)}">batal</button>`}</li>`).join('')||'<li class="note">Belum ada</li>';
+  $('#lPend').innerHTML=pend.map(x=>`<li><span class="resi">${esc(x.Resi)}${x.Status===D.SEL?' '+tag(R.SEL):''}</span>${done?'':`<span><button type="button" class="x" data-man="${esc(x.Resi)}">cek manual</button> <button type="button" class="x" data-rm="${esc(x.Resi)}">keluarkan</button></span>`}</li>`).join('')||'<li class="note">Semua sudah cocok ✓</li>';
+  $('#lBad').innerHTML=ex.map(x=>`<li><span class="resi">${esc(x.resi)}</span>${done?'':`<button type="button" class="x" data-unx="${esc(x.resi)}">hapus</button>`}</li>`).join('')||'<li class="note">Tidak ada</li>';
+  const a=document.activeElement;
+  [['#stKi','Kurir_Hypospot'],['#stKe','Kurir_Ekspedisi'],['#stHp','HP'],['#stPlat','Plat'],['#stNote','Catatan']].forEach(([sel,f])=>{const el=$(sel);if(el!==a)el.value=s[f]||'';el.disabled=done});
+  $('#stScan').disabled=done;$('#stFinish').disabled=done;$('#stCancel').disabled=done;$('#stPrint').textContent=done?'Cetak ulang':'Cetak draf (TTD basah)';
+  ['#padKi','#padKe'].forEach(c=>$(c).style.pointerEvents=done?'none':'auto')}
+$('#stFinish').onclick=e=>{const s=SJ(),el=$('#fbFin');if(!s||s.Status!==SS.OPEN||!siap(el))return;
+  const ki=$('#stKi').value.trim(),ke=$('#stKe').value.trim(),note=$('#stNote').value.trim(),det=live(s.No_SJ),miss=det.filter(d=>d.Status!==D.OK);
+  if(!ki||!ke)return fb(el,'bad','Isi nama kurir Hypospot dan kurir ekspedisi.');
+  if(pads.ki.empty()||pads.ke.empty())return fb(el,'bad','Kedua kurir harus tanda tangan dulu.');
+  if(miss.length&&!note)return fb(el,'bad',`${miss.length} paket belum cocok. Isi catatan selisih sebelum menyelesaikan.`);
+  const go=async()=>{e.target.disabled=true;fb(el,'warn','Menyimpan ke spreadsheet…');
+    try{await flush(5000);const cocok=det.filter(d=>d.Status===D.OK).map(d=>({resi:d.Resi,t:ms(d.Cek_At)}));
+      OUT=OUT.filter(x=>!(x.op==='cek'&&x.no===s.No_SJ));saveOut();
+      const r=await post({op:'selesai',no:s.No_SJ,ki,ke,hp:$('#stHp').value.trim(),plat:$('#stPlat').value.trim(),catatan:note,cocok,ttd_ki:pads.ki.png(),ttd_ke:pads.ke.png()});
+      putSJ(r);arr(r.det).forEach(d=>{const x=S.resi.get(d.Resi);if(x){x.Status=d.Status===D.OK?R.DONE:R.SEL}});
+      pads.ki.clear();pads.ke.clear();hideFb(el);renderAll();toast(`${r.sj.No_SJ} selesai${r.sj.Selisih?` · ${r.sj.Selisih} selisih kembali ke antrian`:''}`);
+      if(CFG.auto)printSJ(r.sj.No_SJ)}
+    catch(er){fb(el,'bad',esc(er.message))}finally{e.target.disabled=s.Status!==SS.OPEN}};
+  if(miss.length)modal('Selesaikan dengan selisih?',`<p><b>${miss.length}</b> paket belum discan saat serah terima dan akan ditandai <b>SELISIH</b> lalu kembali ke antrian:</p><p class="resi">${esc(miss.slice(0,12).map(d=>d.Resi).join(', '))}${miss.length>12?'…':''}</p>`,[{l:'Kembali'},{l:'Ya, selesaikan',k:'gold',f:go}]);else go()};
+$('#stCancel').onclick=()=>{const s=SJ();if(!s)return;modal('Batalkan surat jalan?',`<p>${esc(s.No_SJ)} dibatalkan dan ${live(s.No_SJ).length} resi kembali ke antrian.</p><label for="cWhy">Alasan</label><input id="cWhy">`,
+  [{l:'Tidak'},{l:'Batalkan',k:'bad',f:async()=>{try{OUT=OUT.filter(x=>!(x.op==='cek'&&x.no===s.No_SJ));saveOut();const r=await post({op:'batal',no:s.No_SJ,alasan:($('#cWhy')||{}).value||''});putSJ(r);await muat(true);toast('Surat jalan dibatalkan')}catch(er){toast(er.message)}}}])};
+$('#stPrint').onclick=()=>{const s=SJ();if(s)printSJ(s.No_SJ)};
+
+/* =========================================================
+ *  CETAK
+ * ========================================================= */
+const LOGO=$('#logoImg').getAttribute('src');
+function barcode(t){try{if(!window.JsBarcode)return'';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');JsBarcode(s,t,{format:'CODE128',displayValue:false,height:42,margin:0,width:1.6});return s.outerHTML}catch(e){return''}}
+const png=u=>typeof u==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:'';
+function lembar(s,det,ttd,label,th){const c=CFG,fin=s.Status===SS.DONE||s.Status===SS.DONE_SEL,ok=det.filter(d=>d.Status===D.OK),miss=det.filter(d=>d.Status!==D.OK);
+  const bc=barcode(s.No_SJ),bcH=bc?`<div class="bc">${bc}</div>`:'',when=fDT(fin?s.Selesai_At:s.Dibuat_At),si=png(ttd&&ttd.ki),se=png(ttd&&ttd.ke);
+  const rows=det.map((d,i)=>{const r=S.resi.get(d.Resi)||{},m=fin&&d.Status!==D.OK;return th?`<tr class="${m?'m':''}"><td>${i+1}</td><td class="r">${esc(d.Resi)}</td><td>${fin?(m?'SELISIH':'✓'):'☐'}</td></tr>`
+    :`<tr class="${m?'m':''}"><td>${i+1}</td><td class="r">${esc(d.Resi)}</td><td>${esc(r.Marketplace||'-')}</td><td>${esc(fDT(r.Scan_At))}</td><td class="ck">${fin?(m?'SELISIH':'✓ Cocok'):'☐'}</td></tr>`}).join('');
+  const sig=(t,img,nm,x)=>`<div class="sg"><div class="st">${esc(t)}</div><div class="si">${img?`<img src="${img}" alt="">`:''}</div><div class="sn">${esc(nm||'(..............................)')}</div>${x?`<div class="sx">${esc(x)}</div>`:''}</div>`;
+  if(th)return`<section class="sheet"><div class="tl"><img src="${LOGO}" alt=""></div><div class="tb">${esc(c.brand)}</div><div class="tc">${esc(c.pt)}<br>${esc(c.alamat)}</div><div class="tt">SURAT JALAN</div>${bcH}<div class="tn">${esc(s.No_SJ)}</div>
+    <div class="tm">${esc(when)}<br>Ekspedisi: <b>${esc(s.Ekspedisi)}</b><br>Kurir Hypospot: ${esc(s.Kurir_Hypospot)}<br>Kurir ekspedisi: ${esc(s.Kurir_Ekspedisi||'-')} ${esc(s.HP||'')} ${esc(s.Plat||'')}</div>
+    <table><tr><th>#</th><th>Resi</th><th></th></tr>${rows}</table><div class="tm"><b>Total ${det.length} · cocok ${fin?ok.length:'-'} · selisih ${fin?miss.length:'-'}</b>${s.Catatan?'<br>Catatan: '+esc(s.Catatan):''}</div>
+    ${sig('Kurir Hypospot',si,s.Kurir_Hypospot)}${sig('Kurir '+s.Ekspedisi,se,s.Kurir_Ekspedisi,s.HP)}<div class="tc">${esc(label)}</div></section>`;
+  return`<section class="sheet"><header class="hd"><div class="lg"><img src="${LOGO}" alt=""><div><div class="b">${esc(c.brand)}</div><div class="p">${esc(c.pt)}</div><div class="a">${esc(c.alamat)}${c.telp?' · '+esc(c.telp):''}</div></div></div>
+    <div class="rt"><div class="t">SURAT JALAN</div>${bcH}<div class="n">${esc(s.No_SJ)}</div></div></header>${label?`<div class="lb">${esc(label)}</div>`:''}
+    <div class="meta"><div><span>Tanggal</span><b>${esc(when)}</b></div><div><span>Ekspedisi</span><b>${esc(s.Ekspedisi)}</b></div><div><span>Tujuan</span><b>${esc(s.Tujuan||'-')}</b></div>
+    <div><span>Kurir Hypospot</span><b>${esc(s.Kurir_Hypospot)}</b></div><div><span>Kurir ekspedisi</span><b>${esc(s.Kurir_Ekspedisi||'-')}</b></div><div><span>HP / Plat</span><b>${esc(s.HP||'-')} / ${esc(s.Plat||'-')}</b></div></div>
+    <div class="sum"><div><b>${det.length}</b><span>Total paket</span></div><div><b>${fin?ok.length:'—'}</b><span>Cocok saat serah terima</span></div><div class="${fin&&miss.length?'x':''}"><b>${fin?miss.length:'—'}</b><span>Selisih</span></div></div>
+    <table><thead><tr><th>No</th><th>Nomor resi</th><th>Marketplace</th><th>Discan gudang</th><th>Serah terima</th></tr></thead><tbody>${rows}</tbody></table>
+    ${s.Catatan?`<div class="nt"><b>Catatan:</b> ${esc(s.Catatan)}</div>`:''}
+    <div class="sgs">${sig('Diserahkan oleh, Kurir Hypospot',si,s.Kurir_Hypospot)}${sig('Diterima oleh, Kurir '+s.Ekspedisi,se,s.Kurir_Ekspedisi,s.HP)}${sig('Mengetahui, Admin Gudang','',s.Dibuat_Oleh)}</div>
+    <div class="ft">Dengan tanda tangan di atas, kurir ekspedisi menyatakan telah menerima ${fin?ok.length:det.length} paket dalam kondisi baik. Dicetak ${esc(fDT(Date.now()))} oleh ${esc(picNow()||'-')} · Surat Jalan Hypospot</div></section>`}
+function dok(s,det,ttd){const th=CFG.kertas==='80',labels=String(CFG.rangkap)==='2'?['Lembar 1 · Arsip Hypospot','Lembar 2 · Untuk Ekspedisi']:[''];
+  const css=th?`@page{size:80mm auto;margin:3mm}body{font:11px/1.35 'Plus Jakarta Sans',Arial,sans-serif;color:#000;margin:0;width:74mm}.sheet{page-break-after:always;padding-bottom:6mm}.tl{text-align:center}.tl img{width:18mm;height:18mm}.tb{font-weight:800;font-size:15px;text-align:center}.tc{text-align:center;font-size:10px}.tt{text-align:center;font-weight:800;font-size:14px;margin-top:6px;border-top:1px dashed #000;padding-top:6px}.bc{text-align:center}.bc svg{max-width:100%;height:36px}.tn{text-align:center;font-weight:700}.tm{margin:6px 0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px dotted #000;padding:2px;text-align:left}.r{font-weight:700;word-break:break-all}.m td{font-weight:800}.sg{margin-top:8px;text-align:center}.si{height:20mm}.si img{height:100%}.sn{border-top:1px solid #000;font-weight:700}.st,.sx{font-size:10px}`
+  :`@page{size:A4;margin:11mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font:11.5px/1.4 'Plus Jakarta Sans',Arial,sans-serif;color:#111;margin:0}.sheet{page-break-after:always}.sheet:last-child{page-break-after:auto}.hd{display:flex;justify-content:space-between;gap:16px;align-items:center;background:#0b0b0a;color:#fff;padding:14px 18px;border-bottom:4px solid #c9a23a}.lg{display:flex;align-items:center;gap:12px}.lg img{width:58px;height:58px}.b{font-size:20px;font-weight:800;color:#c9a23a}.p{font-weight:700}.a{font-size:10.5px;color:#cfc8b8}.rt{text-align:right}.t{font-size:22px;font-weight:800;letter-spacing:.04em}.bc{background:#fff;padding:4px 6px;border-radius:4px;display:inline-block;margin-top:4px}.bc svg{height:34px;display:block}.n{font-weight:700;color:#c9a23a}.lb{text-align:right;font-weight:700;font-size:11px;margin:6px 0 0;color:#8a6d16}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;margin:12px 0}.meta span{display:block;font-size:9.5px;color:#666}.meta b{font-size:12px}.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.sum div{border:1px solid #c9a23a;border-radius:6px;padding:6px 10px}.sum b{font-size:20px;display:block}.sum span{font-size:10px;color:#555}.sum .x{border-color:#b42318;color:#b42318}table{width:100%;border-collapse:collapse}th{background:#0b0b0a;color:#c9a23a;text-align:left;padding:5px 6px;font-size:10.5px}td{padding:4px 6px;border-bottom:1px solid #ddd}tr:nth-child(even) td{background:#faf7ee}.r,.ck{font-weight:700}.m td{background:#fbe9e7!important;color:#b42318}thead{display:table-header-group}tr{page-break-inside:avoid}.nt{margin-top:8px;border-left:3px solid #c9a23a;padding:4px 8px;background:#faf7ee}.sgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;page-break-inside:avoid}.sg{text-align:center}.st{font-size:10.5px;color:#444}.si{height:22mm;display:flex;align-items:center;justify-content:center}.si img{max-height:22mm;max-width:100%}.sn{border-top:1px solid #111;font-weight:700;padding-top:3px}.sx{font-size:10px;color:#555}.ft{margin-top:14px;font-size:9.5px;color:#666;border-top:1px solid #ddd;padding-top:6px}`;
+  return`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${esc(s.No_SJ)}</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>${labels.map(l=>lembar(s,det,ttd,l,th)).join('')}</body></html>`}
+async function printSJ(no){let s=S.sj.get(no);
+  if(!s||(s.Status!==SS.OPEN&&!S.ttd.has(no))||!S.det.has(no)){try{putSJ(await jsonp({action:'sj',no}));s=S.sj.get(no)}catch(e){return toast('Gagal mengambil data surat jalan: '+e.message)}}
+  if(!s)return;const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+  f.onload=()=>setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Gagal memanggil printer')}setTimeout(()=>f.remove(),60000)},800);
+  f.srcdoc=dok(s,live(no),S.ttd.get(no))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-print]');if(b)printSJ(b.dataset.print)});
+
+/* =========================================================
+ *  LACAK & RIWAYAT
+ * ========================================================= */
+let trkT,trkN=0;
+$('#trkIn').addEventListener('input',()=>{clearTimeout(trkT);trkT=setTimeout(lacak,450)});
+async function lacak(){const q=clean($('#trkIn').value),out=$('#trkRes'),my=++trkN;if(q.length<4){out.innerHTML='';return}
+  out.innerHTML='<p class="note" style="margin-top:12px">Mencari di spreadsheet…</p>';
+  try{const r=await jsonp({action:'lacak',q});if(my!==trkN)return;
+    if(!arr(r.hasil).length){out.innerHTML='<div class="empty" style="margin-top:12px">Resi tidak ditemukan.</div>';return}
+    out.innerHTML=r.hasil.map(h=>`<div class="res"><div class="row"><span class="resi big" style="flex:3">${esc(h.resi.Resi)}</span><span style="flex:none">${tag(h.resi.Status)}</span></div>
+      <p class="note">${esc(h.resi.Ekspedisi)} · ${esc(h.resi.Marketplace||'-')}${h.resi.No_SJ?' · '+esc(h.resi.No_SJ):''}</p>
+      <ul class="tl">${arr(h.log).sort((a,b)=>ms(a.Waktu)-ms(b.Waktu)).map(l=>`<li><b>${esc(fDT(l.Waktu))}</b> — ${esc(l.Aksi)}${l.No_SJ?' · '+esc(l.No_SJ):''} · ${esc(l.PIC)}${l.Detail?' · '+esc(l.Detail):''}</li>`).join('')}</ul></div>`).join('')}
+  catch(e){if(my===trkN)out.innerHTML=`<div class="empty" style="margin-top:12px">${esc(e.message)}</div>`}}
+const d30=new Date();d30.setDate(d30.getDate()-30);$('#hFrom').value=dayKey(d30);$('#hTo').value=dayKey();
+$('#hLoad').onclick=async()=>{$('#hInfo').textContent='Memuat…';try{const r=await jsonp({action:'riwayat',dari:$('#hFrom').value,sampai:$('#hTo').value});S.hist=arr(r.sj);
+  $('#hBody').innerHTML=S.hist.map(s=>`<tr><td>${esc(fD(s.Dibuat_At))}</td><td><b>${esc(s.No_SJ)}</b></td><td>${esc(s.Ekspedisi)}</td><td>${esc(s.Kurir_Hypospot)}</td><td>${esc(s.Kurir_Ekspedisi||'-')}</td><td class="n">${esc(s.Total)}</td><td class="n">${s.Status===SS.OPEN||s.Status===SS.BATAL?'-':esc(s.Selisih)}</td><td>${tag(s.Status)}</td><td>${s.Status===SS.OPEN?`<button type="button" class="btn sm" data-open="${esc(s.No_SJ)}">Buka</button>`:s.Status===SS.BATAL?'':`<button type="button" class="btn sm" data-print="${esc(s.No_SJ)}">Cetak ulang</button>`}</td></tr>`).join('');
+  $('#hInfo').textContent=`${S.hist.length} surat jalan · ${S.hist.reduce((a,s)=>a+(Number(s.Total)||0),0)} paket`}catch(e){$('#hInfo').textContent=e.message}};
+
+/* =========================================================
+ *  PENGATURAN CETAK (disimpan di perangkat)
+ * ========================================================= */
+function fillCfg(){$('#cBrand').value=CFG.brand;$('#cPt').value=CFG.pt;$('#cAlamat').value=CFG.alamat;$('#cTelp').value=CFG.telp;$('#cAuto').checked=!!CFG.auto;$('#cKertas').value=CFG.kertas;$('#cRangkap').value=String(CFG.rangkap)}
+$('#cSave').onclick=()=>{CFG={brand:$('#cBrand').value.trim(),pt:$('#cPt').value.trim(),alamat:$('#cAlamat').value.trim(),telp:$('#cTelp').value.trim(),auto:$('#cAuto').checked,kertas:$('#cKertas').value,rangkap:$('#cRangkap').value};ls.set('hypotech_sj_cetak',CFG);toast('Pengaturan cetak disimpan di perangkat ini')};
+
+/* =========================================================
+ *  RENDER
+ * ========================================================= */
+function renderStats(){const all=[...S.resi.values()],sel=all.filter(r=>r.Status===R.SEL).length,openN=[...S.sj.values()].filter(s=>s.Status===SS.OPEN).length;
+  $('#stats').innerHTML=[[all.filter(r=>r.Status!==R.HAPUS&&isToday(r.Scan_At)).length,'Discan hari ini',''],[queueOf().length,'Siap kirim','g'],[all.filter(r=>r.Status===R.SJ).length,`Di ${openN} surat jalan`,''],[all.filter(r=>r.Status===R.DONE&&isToday(r.Update_At)).length,'Diserahkan hari ini',''],[sel,'Selisih belum beres',sel?'r':'']]
+    .map(([n,l,c])=>`<div class="stat ${c}"><b>${n}</b><span>${esc(l)}</span></div>`).join('')}
+function renderQueue(){const by=new Map();for(const it of queueOf())by.set(it.Ekspedisi,(by.get(it.Ekspedisi)||[]).concat(it));
+  $('#queue').innerHTML=by.size?[...by].map(([e,l])=>{const sel=l.filter(x=>x.Status===R.SEL).length;return`<div class="q"><b class="c">${l.length}</b><div class="nm"><b>${esc(e)}</b><small>terlama ${esc(fDT(l[0].Scan_At))}${sel?` · <span style="color:var(--bad)">${sel} selisih</span>`:''}</small></div><button type="button" class="btn sm pri" data-mk="${esc(e)}">Buat surat jalan</button></div>`}).join(''):'<div class="empty">Antrian kosong. Scan resi untuk mulai.</div>'}
+function renderToday(){const l=[...S.resi.values()].filter(r=>r.Status!==R.HAPUS&&isToday(r.Scan_At)).sort((a,b)=>ms(b.Scan_At)-ms(a.Scan_At));
+  $('#todayCount').textContent=l.length?`${l.length} resi`:'';
+  $('#todayList').innerHTML=l.slice(0,100).map(r=>`<tr><td>${esc(fT(r.Scan_At))}</td><td class="resi">${esc(r.Resi)}${r._p?'<span class="pdot" title="sedang disimpan"></span>':''}</td><td>${esc(r.Ekspedisi)}</td><td>${esc(r.Marketplace||'-')}</td><td>${esc(r.Scan_By||'-')}</td><td>${tag(r.Status)}</td><td>${(r.Status===R.SIAP||r.Status===R.SEL)&&!r._p?`<button type="button" class="x" data-del="${esc(r.Resi)}">hapus</button>`:''}</td></tr>`).join('');
+  $('#todayEmpty').innerHTML=l.length?'':'<div class="empty">Belum ada scan hari ini.</div>'}
+function renderSJForm(){const sel=$('#sjEksp'),v=sel.value||act.e,q=queueOf();sel.innerHTML=EKSP.map(n=>`<option value="${esc(n)}">${esc(n)} (${q.filter(x=>x.Ekspedisi===n).length})</option>`).join('');sel.value=v;renderPick()}
+function renderAll(){renderStats();renderChips();renderQueue();renderToday();renderSJForm();renderOpen();renderST();fillKurir();status()}
+
+/* ---------- mulai ---------- */
+try{const u=localStorage.getItem('hypotech_sj_api'),k=lihatK();if(u)$('#apiUrl').value=u;if(k)$('#apiKey').value=k}catch(e){}
+fillCfg();renderAll();route();
+if($('#apiUrl').value&&$('#apiKey').value)muat();else $('#cfg').classList.add('on');
+})();
+</script>
 </body>
 </html>
