@@ -33,6 +33,7 @@ window.API = (() => {
   }
 
   /* ---------- antrian offline ---------- */
+  const BULK = { scan: 'scan_bulk', cek: 'cek_bulk' };
   const Q = { items: ls.get('hps-outbox', []), busy: false, fns: {} };
   const emit = (ev, ...a) => (Q.fns[ev] || []).forEach(f => { try { f(...a); } catch (e) { console.error(e); } });
   const save = () => ls.set('hps-outbox', Q.items);
@@ -40,20 +41,34 @@ window.API = (() => {
 
   function enqueue(action, data) {
     const it = { id: uid(), action, data, ts: Date.now() };
-    Q.items.push(it); save(); emit('change'); pump();
+    Q.items.push(it); save(); emit('change');
+    clearTimeout(Q.t); Q.t = setTimeout(pump, 400);
     return it.id;
   }
   async function pump() {
     if (Q.busy || !cred) return;
     Q.busy = true; emit('change');
     while (Q.items.length) {
-      const it = Q.items[0];
+      // gabungkan scan / cek yang antre menjadi satu request (jauh lebih cepat)
+      const first = Q.items[0];
+      const batch = [first];
+      if (BULK[first.action]) for (let i = 1; i < Q.items.length && batch.length < 50 && Q.items[i].action === first.action; i++) batch.push(Q.items[i]);
       try {
-        const r = await call(it.action, it.data);
-        Q.items.shift(); save(); emit('done', it, r);
+        if (batch.length > 1) {
+          const r = await call(BULK[first.action], { items: batch.map(b => b.data) });
+          Q.items.splice(0, batch.length); save();
+          batch.forEach((it, i) => {
+            const h = (r.hasil || [])[i] || {};
+            if (h.hasil === 'ERROR') emit('fail', it, Object.assign(new Error(h.msg || 'Gagal'), { code: 'ERROR' }));
+            else emit('done', it, Object.assign({ now: r.now }, h));
+          });
+        } else {
+          const r = await call(first.action, first.data);
+          Q.items.shift(); save(); emit('done', first, r);
+        }
       } catch (e) {
-        if (e.code === 'NETWORK' || e.code === 'BUSY') { emit('offline', it, e); break; }
-        Q.items.shift(); save(); emit('fail', it, e);
+        if (e.code === 'NETWORK' || e.code === 'BUSY') { emit('offline', first, e); break; }
+        Q.items.splice(0, batch.length); save(); batch.forEach(it => emit('fail', it, e));
       }
     }
     Q.busy = false; emit('change');
